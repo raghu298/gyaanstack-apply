@@ -10,6 +10,8 @@ Version 1.1.0. Part of [GyaanStack](https://gyaanstack.com): [GenAI learning lib
 
 <a href="https://buymeacoffee.com/aigyaanstack"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="50"></a>
 
+<a href="https://www.producthunt.com/products/gyaanstack-apply?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-gyaanstack-apply" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1357163&theme=light" alt="GyaanStack Apply on Product Hunt" width="250" height="54"></a>
+
 ## What it does
 
 GyaanStack Apply runs on your own computer or server, with one password and your data in your own PostgreSQL database (or an SQLite file). You pick the AI model: a local one through Ollama or LM Studio, or a hosted one (Anthropic, Mistral or any OpenAI-compatible API).
