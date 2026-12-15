@@ -329,7 +329,7 @@ body.building .top nav{display:none}body.building .bar-in{max-width:1500px}
  #printOut{display:block!important}
  #printOut .page{box-shadow:none;margin:0;min-height:0;width:210mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #printOut .t-sidebar{min-height:284mm}
- #printOut .r-item,#printOut .r-row,#printOut li,#printOut .r-head{break-inside:avoid}#printOut h5{break-after:avoid}
+ #printOut .r-row,#printOut .r-org,#printOut li,#printOut .r-head{break-inside:avoid}#printOut h5,#printOut .r-row,#printOut .r-org{break-after:avoid}
 }
 </style>
 </head>
@@ -722,49 +722,83 @@ document.querySelectorAll("[data-start]").forEach(function(b){b.onclick=function
 function loadScript(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function readFile(f){var n=f.name.toLowerCase();
  if(n.endsWith(".pdf")){if(!window.pdfjsLib){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}
-  var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[];
-  for(var p=1;p<=pdf.numPages;p++){var tc=await (await pdf.getPage(p)).getTextContent(),lastY=null,line="";tc.items.forEach(function(it){var y=Math.round(it.transform[5]);if(lastY!==null&&Math.abs(y-lastY)>2){out.push(line);line=""}line+=(line&&!/\s$/.test(line)&&it.str&&!/^\s/.test(it.str)?" ":"")+it.str;lastY=y});out.push(line)}
-  return out.join("\n")}
- if(n.endsWith(".docx")){if(!window.mammoth)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");var res=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return res.value}
+  var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[],urls=[];
+  try{(await (await pdf.getPage(1)).getAnnotations()).forEach(function(a){if(a.url&&/linkedin\.com\/in\/|github\.com\//i.test(a.url))urls.push(a.url.split("?")[0])})}catch(e){}
+  for(var p=1;p<=pdf.numPages;p++){var tc=await (await pdf.getPage(p)).getTextContent(),cur=null;tc.items.forEach(function(it){if(!it.str)return;var x=it.transform[4],y=it.transform[5],fs=Math.hypot(it.transform[2],it.transform[3])||it.height||10;
+   if(!cur||Math.abs(y-cur.y)>Math.max(2,fs*.4)||x<cur.end-fs){cur={y:y,s:"",end:x};out.push(cur)}
+   if(cur.s&&!/\s$/.test(cur.s)&&!/^\s/.test(it.str)&&x-cur.end>fs*.15)cur.s+=" ";cur.s+=it.str;cur.end=x+(it.width||0)})}
+  out=out.map(function(l){return l.s});if(urls.length)out.splice(1,0,urls.filter(function(x,i,a){return a.indexOf(x)===i}).join(" | "));return out.join("\n")}
+ if(n.endsWith(".docx")){if(!window.mammoth)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");var res=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()}),urls=(res.value.match(/href="[^"]*(?:linkedin\.com\/in\/|github\.com\/)[^"]*"/gi)||[]).map(function(h){return h.slice(6,-1).split("?")[0]}).filter(function(x,i,a){return a.indexOf(x)===i}),tx=res.value.replace(/<li[^>]*>/g,"\n• ").replace(/<br\s*\/?>|<\/(p|li|h\d|tr|td|div)>/g,"\n").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&");if(!urls.length)return tx;var tl=tx.replace(/^\s+/,"").split("\n");tl.splice(1,0,urls.join(" | "));return tl.join("\n")}
  return await f.text()}
 var HEADS={summary:/^(summary|profile|professional summary|profile summary|career summary|about me|about|objective|career objective|professional profile)$/i,experience:/^(experience|work experience|professional experience|relevant experience|employment|employment history|work history|career history|internships?|experience & internships)$/i,projects:/^(projects|key projects|personal projects|academic projects|selected projects|project work)$/i,skills:/^(skills|technical skills|core skills|key skills|skills & tools|core competencies|competencies|tech stack|tools|tools & technologies|technologies|areas of expertise)$/i,education:/^(education|academics|academic background|academic qualifications|educational qualifications|qualifications)$/i,certs:/^(certifications?|certificates|licenses|courses|certifications & courses|training|awards|achievements|awards & achievements|honors|honours)$/i,other:/^(languages|languages known|interests|hobbies|declaration|personal details|personal information|references|extra-curricular|extracurricular activities|positions of responsibility|volunteering)$/i};
-var BUL=/^[\-•*·▪►–●○◦■□➢➤✓✔→]|^\d{1,2}[.)]\s/,MON="(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?",
+var BUL=/^[\-•*·▪►–●○◦■□➢➤✓✔→-]|^\d{1,2}[.)]\s/,MON="(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?",
  DATE=new RegExp("((?:"+MON+"\\s*)?(?:19|20)\\d\\d)\\s*(?:(?:-|–|—|to|till|until)\\s*((?:"+MON+"\\s*)?(?:19|20)\\d\\d|present|current|now|till date|date))?","i"),
  CITY=/\b(Bengaluru|Bangalore|Hyderabad|Chennai|Mumbai|Navi Mumbai|Pune|New Delhi|Delhi|Gurugram|Gurgaon|Noida|Kolkata|Ahmedabad|Kochi|Cochin|Coimbatore|Jaipur|Chandigarh|Indore|Bhubaneswar|Thiruvananthapuram|Trivandrum|Mysuru|Mysore|Nagpur|Lucknow|Remote)\b/i,
  DEG=/\b(intermediate|secondary|senior secondary|cbse|icse|puc|b\.?\s?tech|b\.?e\b|m\.?\s?tech|m\.?e\b|mba|pgdm|b\.?sc|m\.?sc|bca|mca|b\.?com|m\.?com|b\.?a\b|m\.?a\b|bachelor|master|ph\.?d|diploma|class\s?(?:x|xii|10|12)|10th|12th|hsc|ssc|pgp|post graduate)/i;
+function headOf(l){var h=l.replace(/[:\-–|]+$/,"").replace(/\s+/g," ").trim();if(h.length>=60)return null;var f=function(x){x=x.trim();return Object.keys(HEADS).find(function(k){return HEADS[k].test(x)})},k=f(h);if(k||h.length>=45)return k||null;
+ if(h===h.toUpperCase()&&/[A-Z]{3}/.test(h)||h.split(" ").length<=5&&!/[.,:]/.test(h)&&/^[A-Z]/.test(h)){var ps=h.split(/\s*(?:\||\/|&|\band\b)\s*/i);for(var i=0;i<ps.length;i++){k=f(ps[i]);if(k)return k}}return null}
+function unwrap(a){var o=[],M=Math.max.apply(null,a.map(function(x){return x.length}).concat([1]));a.forEach(function(l){var p=o.length&&o[o.length-1];if(p&&!BUL.test(l)&&l.length<M*.5&&p.length>=M*.8&&!/[.:;!?]$/.test(p)&&BUL.test(a[0]||"")){o[o.length-1]=p+" "+l;return}if(p&&/[A-Za-z]-$/.test(p)&&!BUL.test(l)){o[o.length-1]=/^[a-z]/.test(l)?p.slice(0,-1)+l:p+l;return}if(p&&/^[a-z]/.test(l)&&!BUL.test(l)){o[o.length-1]=p+" "+l;return}o.push(l)});return o}
+var RW=/\b(engineer|developer|consultant|manager|lead|analyst|architect|intern|scientist|designer|tester|programmer|administrator|head|director|officer|specialist|associate|executive|trainee|founder|co-?founder|cto|ceo|vp|president|researcher|fellow|sde|swe)\b/i;
 function q_same(t){return /,\s*(computer|information|electrical|electronics|mechanical|civil|data|science|engineering|statistics|mathematics|commerce|arts)/i.test(t)}
-function cleanB(x){return x.replace(/^[\s\-•*·▪►–●○◦■□➢➤✓✔→]*(?:\d{1,2}[.)]\s+)?/,"").trim()}
+function cleanB(x){return x.replace(/^[\s\-•*·▪►–●○◦■□➢➤✓✔→-]*(?:\d{1,2}[.)]\s+)?/,"").trim()}
 function cap(x){return x.replace(/\s+/g," ").trim()}
 function parse(text){var r=blank(),L=text.split(/\r?\n/).map(function(x){return x.replace(/ /g," ").trim()}).filter(function(x){return x&&!/^[\s\-_=•·|]+$/.test(x)}),cur="top",buf={top:[],summary:[],experience:[],projects:[],skills:[],education:[],certs:[],other:[]};
- L.forEach(function(l){var h=l.replace(/[:\-–|]+$/,"").trim(),k=h.length<45&&Object.keys(HEADS).find(function(x){return HEADS[x].test(h)});if(k)cur=k;else buf[cur].push(l)});
+ L.forEach(function(l){var k=headOf(l);if(k)cur=k;else buf[cur].push(l)});
  var all=L.join("\n"),em=all.match(/[\w.+-]+@[\w-]+\.[\w.]+/),li=buf.top.join(" ").match(/((?:www\.)?linkedin\.com\/in\/[\w\-%]+|github\.com\/[\w-]+|[\w-]+\.(?:dev|me|io)(?:\/[\w-]*)?)/gi);
  var phs=all.match(/\+?\(?\d[\d\s().-]{8,16}\d/g)||[],ph=phs.find(function(x){var d=x.replace(/\D/g,"");return d.length>=10&&d.length<=13&&!/^(19|20)\d\d\s*[-–—]\s*(19|20)\d\d$/.test(x.trim())});
- r.email=em?em[0]:"";r.phone=ph?ph.trim():"";r.links=li?li.filter(function(x,i,a){return a.indexOf(x)===i}).join(" · "):"";
+ r.email=em?em[0]:"";r.phone=ph?ph.trim():"";r.links=li?li.map(function(x){return x.replace(/^www\./i,"")}).filter(function(x,i,a){return a.indexOf(x)===i}).join(" · "):"";
  var top=buf.top.filter(function(x){return !/^(curriculum vitae|resume|cv|bio-?data)$/i.test(x)}),city=(buf.top.join(" ")).match(CITY);r.location=city?city[1]:"";
  var info=top.filter(function(x){return !(r.email&&x.indexOf(r.email)>=0)&&!(r.phone&&x.indexOf(r.phone)>=0)&&!/linkedin|github|https?:/i.test(x)});
  r.name=cap((info[0]||"").split(/\s*[|,]\s*/)[0]).slice(0,60);if(r.name===r.name.toUpperCase())r.name=r.name.toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase()});var rl=info[1]||"";r.role=(rl&&rl.length<70&&!/@|\d{5}/.test(rl)&&!CITY.test(rl)||rl&&rl.split(/\s*\|\s*/).length>1&&!/@/.test(rl))?cap(rl.split(/\s*\|\s*/)[0]):"";if(r.role&&CITY.test(r.role)&&r.role.length<20)r.role="";
- r.summary=cap(buf.summary.map(cleanB).join(" "));
- r.skills=buf.skills.map(function(l){return cleanB(l).replace(/^[A-Za-z &/]{2,30}(?::|\s[-–]\s)\s*/,"")}).join(", ").replace(/\(([^)]*)\)/g,function(m,x){return "("+x.replace(/,/g,"/")+")"}).split(/\s*[,;|•·]\s*/).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i}).join(", ");
+ r.summary=cap(unwrap(buf.summary.map(cleanB)).join(" "));
+ r.skills=unwrap(buf.skills).map(function(l){return cleanB(l).replace(/^[A-Za-z &/]{2,30}(?::|\s[-–]\s)\s*/,"")}).join(", ").replace(/\(([^)]*)\)/g,function(m,x){return "("+x.replace(/,/g,"/")+")"}).split(/\s*[,;|•·]\s*/).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i}).join(", ");
  function dateOf(l){var m=l.match(DATE);if(!m)return null;return {raw:m[0],start:cap(m[1]),end:m[2]?cap(m[2]).replace(/^(current|now|till date|date)$/i,"Present").replace(/^present$/i,"Present"):""}}
  function strip(l,d){return cap(l.replace(d?d.raw:"","").replace(/[\(\)]/g," ").replace(/\s*[|,–—-]\s*$/,"").replace(/^\s*[|,–—-]\s*/,""))}
  // experience: header line(s) then bullets
- var ex=[],e=null;buf.experience.forEach(function(l){if(/^(client|responsibilities|roles? (?:and|&) responsibilities|environment|tech(?:nologies)?(?: used)?|tools(?: used)?|team size|project)\s*:/i.test(cleanB(l))&&(!e||!e._b||/:\s*$/.test(l))){if(/^(environment|tech|tools)/i.test(cleanB(l)))buf.skills.push(cleanB(l));return}var isB=BUL.test(l),d=dateOf(l),t=strip(l,d);
-  if(isB||(e&&e._b&&l.length>90)){if(!e){e={role:"",org:"",start:"",end:"",loc:"",_l:[]};ex.push(e)}e._b=true;e._l.push(cleanB(l));return}
-  if(e&&!e._b){ if(!t&&d){if(!e.start){e.start=d.start;e.end=d.end}return}
-   if(!e.org){var c=t.match(CITY);e.org=t.replace(/\s*[,|–—-]\s*$/,"");if(d&&!e.start){e.start=d.start;e.end=d.end}if(c&&!e.loc){e.loc=c[1];e.org=cap(e.org.replace(c[0],"").replace(/[,|–—-]\s*$/,""))}return}
+ var ex=[],e=null,XL=buf.experience,MAXL=Math.max.apply(null,XL.map(function(x){return x.length}).concat([1]));
+ function hd(l){var d=dateOf(l);return d&&(d.end||/[a-z]/i.test(d.start))&&l.length<150&&!/^[a-z]/.test(l)?d:null}
+ function cont(p,l){return /^[a-z0-9(,;&%]/.test(l)||/[-,&(\/]$/.test(p)||(p.length>=MAXL*.8&&!/[.:;!?)]$/.test(p))}
+ function newE(l,d){var t=strip(l,d),ps=t.split(/\s*\|\s*/).filter(Boolean),loc="",m;
+  if(ps.length>1){ps=ps.filter(function(x){var c=x.match(CITY);if(c&&x.replace(c[0],"").replace(/[,\s]*(india|usa|uk)?\s*$/i,"").trim().length<3){loc=loc||c[1];return false}return !/^(india|remote|onsite|hybrid)$/i.test(x)});e={role:ps[0]||"",org:ps[1]||"",start:d?d.start:"",end:d?d.end:"",loc:loc,_l:[]}}
+  else{m=t.match(/^(.+?)(?:\s*,\s*|\s+at\s+|\s+@\s+|\s+[–—-]\s+)(.+)$/i);e={role:m?cap(m[1]):t,org:m?cap(m[2]):"",start:d?d.start:"",end:d?d.end:"",loc:"",_l:[]}}
+  var c=(e.org||"").match(CITY);if(c&&!e.loc){e.loc=c[1];e.org=cap(e.org.replace(c[0],"").replace(/[,|–—-]\s*(india)?\s*$/i,""))}ex.push(e)}
+ XL.forEach(function(l,i){if(/^(client|responsibilities|roles? (?:and|&) responsibilities|environment|tech(?:nologies)?(?: used)?|tools(?: used)?|team size|project)\s*:/i.test(cleanB(l))&&(!e||!e._b||/:\s*$/.test(l))){if(/^(environment|tech|tools)/i.test(cleanB(l)))buf.skills.push(cleanB(l));return}
+  var isB=BUL.test(l),d=dateOf(l),t=strip(l,d),last=e&&e._l.length?e._l[e._l.length-1]:"";
+  if(isB){if(!e){e={role:"",org:"",start:"",end:"",loc:"",_l:[]};ex.push(e)}e._b=true;e._l.push(cleanB(l));return}
+  if(e&&e._b){if(last&&cont(last,l)){e._l[e._l.length-1]=/[A-Za-z]-$/.test(last)&&/^[a-z]/.test(l)?last.slice(0,-1)+l:last+(/[A-Za-z]-$/.test(last)?"":" ")+l;return}
+   var nx=XL[i+1]||"";if(!hd(l)&&!(l.length<80&&!/\.$/.test(l)&&!BUL.test(nx)&&hd(nx))){e._l.push(cleanB(l));return}
+   newE(l,hd(l));return}
+  if(e&&!e._b){if(!t&&d){if(!e.start){e.start=d.start;e.end=d.end}return}
+   if(!e.org&&!hd(l)||!e.org&&!e.start){var c=t.match(CITY);e.org=t.replace(/\s*[,|–—-]\s*$/,"");if(d&&!e.start){e.start=d.start;e.end=d.end}if(c&&!e.loc){e.loc=c[1];e.org=cap(e.org.replace(c[0],"").replace(/[,|–—-]\s*(india)?\s*$/i,""))}return}
    if(e.org&&!e.start&&d){e.start=d.start;e.end=d.end;return}
-   e._l.push(l);return}
-  var m=t.match(/^(.+?)(?:\s*,\s*|\s+at\s+|\s*\|\s*|\s+@\s+|\s+[–—-]\s+)(.+)$/i);e={role:m?cap(m[1]):t,org:m?cap(m[2]):"",start:d?d.start:"",end:d?d.end:"",loc:"",_l:[]};
-  var c=(e.org||"").match(CITY);if(c){e.loc=c[1];e.org=cap(e.org.replace(c[0],"").replace(/[,|–—-]\s*$/,""))}ex.push(e)});
+   if(hd(l)&&e.start){newE(l,hd(l));return}
+   e._b=true;e._l.push(cleanB(l));return}
+  newE(l,d)});
  var CORP=/\b(services|technologies|technology|solutions|systems|consultancy|consulting|labs|ltd|limited|pvt|inc|corp|corporation|bank|infosys|wipro|tcs|accenture|cognizant|capgemini|hcl|deloitte|amazon|google|microsoft|flipkart)\b/i;
- ex.forEach(function(x){if(x.org&&CORP.test(x.role)&&!CORP.test(x.org)){var t=x.role;x.role=x.org;x.org=t}});
+ ex.forEach(function(x){if(x.org&&((RW.test(x.org)&&!RW.test(x.role))||(CORP.test(x.role)&&!CORP.test(x.org)))){var t=x.role;x.role=x.org;x.org=t}});
  r.experience=ex.filter(function(x){return x.role||x._l.length}).map(function(x){return {id:uid(),role:x.role,org:x.org,start:x.start,end:x.end,loc:x.loc,bullets:x._l.join("\n")}});
  var pr=[],p=null;buf.projects.forEach(function(l){if(p&&/^(tech(?:nologies)?(?: used)?|tools(?: used)?|stack|built with)\s*:/i.test(cleanB(l))){p._d.push(cleanB(l));return}if(BUL.test(l)&&p){p._d.push(cleanB(l));return}if(p&&(l.length>60||/\.$/.test(l)||isVerb((l.match(/^[A-Za-z-]+/)||[""])[0]))){p._d.push(cleanB(l));return}var lk=l.match(/(github\.com\/\S+|https?:\/\/\S+)/i);p={name:cap(cleanB(l).replace(lk?lk[0]:"","").replace(/[|–—-]\s*$/,"")),link:lk?lk[0]:"",_d:[]};pr.push(p)});
  r.projects=pr.map(function(x){return {id:uid(),name:x.name,link:x.link,desc:x._d.join(" ")}});
- var ed=[],q=null;buf.education.forEach(function(l){var d=dateOf(l),t=strip(cleanB(l),d);if(DEG.test(t)&&(/,/.test(t)&&!q_same(t)||/\s[-–]\s/.test(t))){var parts=t.split(/\s*,\s*/),hd=parts.shift(),dm=hd.split(/\s+[-–]\s+/),det=parts.filter(function(x){return /%|cgpa|gpa|\d\.\d/i.test(x)}),sch=parts.filter(function(x){return det.indexOf(x)<0&&!/^(19|20)\d\d$/.test(x)&&x});q={degree:dm[0],school:(dm[1]||sch.shift()||""),start:d?d.start:"",end:d?d.end:"",detail:det.concat(sch).join(", ")};var yr=t.match(/\b(19|20)\d\d\b/);if(!q.end&&yr)q.end=yr[0];ed.push(q);return}if(DEG.test(t)||!q){q={degree:t,school:"",start:d?d.start:"",end:d?d.end:"",detail:""};if(!DEG.test(t)&&!q.school){q.school=t;q.degree=""}ed.push(q);return}
-  if(!q.school&&t&&!/cgpa|gpa|percentage|%/i.test(t)){q.school=t;if(d&&!q.start){q.start=d.start;q.end=d.end}return}if(!t&&d&&!q.start){q.start=d.start;q.end=d.end;return}q.detail=cap((q.detail+" "+t))});
+ var SCH=/\b(institute|university|college|school|iit|iiit|nit|bits|academy|vidyalaya|vidyapeeth|polytechnic|campus)\b/i,DET=/^(cgpa|gpa|cpi|grade|percentage|score|speciali[sz]ation|focus|relevant coursework|coursework|major|minor|thesis|honou?rs|courses)\b|%|\b\d{1,2}(\.\d+)?\s*\/\s*10\b/i;
+ var EL=buf.education.map(function(x){return x.trim()}),EM=Math.max.apply(null,EL.map(function(x){return x.length}).concat([1])),EU=[];
+ EL.forEach(function(l){var p=EU.length&&EU[EU.length-1];if(p&&!BUL.test(l)&&!DET.test(l)&&(/^(university|institute|college)\b/i.test(l)&&!SCH.test(p)||/^[a-z(,&|]/.test(l)||/[-,&|\/]$/.test(p)||(!SCH.test(l)&&!DEG.test(l)&&!dateOf(l)&&p.length>=EM*.8&&!/[.:;)]$/.test(p))||(p.length>=EM*.8&&!/[.:;)]$/.test(p)&&!SCH.test(l)&&!DEG.test(l)))){EU[EU.length-1]=/[A-Za-z]-$/.test(p)&&/^[a-z]/.test(l)?p.slice(0,-1)+l:p+" "+l;return}EU.push(l)});
+ var ed=[],q=null;function eclean(x,d){return cap(x.replace(d?d.raw:"","").replace(/\(\s*(expected|pursuing|ongoing)\s*\)/ig,"").replace(/\(\s*\)/g,"").replace(/\s*[|,–—-]\s*$/,"").replace(/^\s*[|,–—-]\s*/,""))}
+ EU.forEach(function(l){var c=cleanB(l),d=dateOf(c),isDet=DET.test(c)&&!SCH.test(c)&&!(DEG.test(c)&&!/^(cgpa|gpa|cpi|focus|relevant|coursework|speciali)/i.test(c)),parts=c.split(/\s*\|\s*/),dg="",sc="",rest=[];
+  if(isDet){if(!q){q={degree:"",school:"",start:"",end:"",detail:""};ed.push(q)}if(d&&!q.end&&!/\d\.\d/.test(d.raw)&&/(19|20)\d\d/.test(d.raw)&&!/cgpa|gpa|%/i.test(c)){q.start=d.start;q.end=d.end}q.detail=cap((q.detail?q.detail+" · ":"")+c);return}
+  parts.forEach(function(x){var pd=/\d\.\d|%/.test(x)?null:dateOf(x),y=eclean(x,pd);if(pd&&!y)return;if(DET.test(y)){rest.push(y);return}if(!dg&&DEG.test(y)&&!SCH.test(y))dg=y;else if(!sc&&SCH.test(y))sc=y;else if(y)rest.push(y)});
+  if(!dg&&!sc&&rest.length){if(DEG.test(rest[0]))dg=rest.shift();else if(!q||q.school)sc=rest.shift()}
+  if(dg&&rest.length&&!sc&&!DEG.test(rest[0])&&!SCH.test(rest[0])&&rest[0].length<70&&parts.length>1)dg=dg+", "+rest.shift();
+  var fresh=!q||BUL.test(l)||(dg&&q.degree)||(sc&&q.school);
+  if(fresh){q={degree:"",school:"",start:"",end:"",detail:""};ed.push(q)}
+  if(dg)q.degree=dg;if(sc)q.school=q.school||sc;if(rest.length){if(!q.school&&!dg)q.school=rest.shift();if(rest.length)q.detail=cap((q.detail?q.detail+" · ":"")+rest.join(", "))}
+  if(d&&!q.end){q.start=d.end?d.start:"";q.end=d.end||d.start}});
+ ed=ed.filter(function(x){return x.degree||x.school});
  r.education=ed.map(function(x){return {id:uid(),degree:x.degree,school:x.school,start:x.start.replace(/^\D+\s*/,""),end:x.end.replace(/^(?!Present)\D+\s*/,""),detail:x.detail}});
- r.certs=buf.certs.map(function(c){var d=c.match(/\b((?:19|20)\d\d)\b/);return {id:uid(),name:cap(cleanB(c).replace(d?d[0]:"","").replace(/[|,–—-]\s*$/,"")),issuer:"",year:d?d[1]:""}}).filter(function(c){return c.name});
+ var CL=unwrap(buf.certs),cb=CL.some(function(x){return BUL.test(x)}),cs=[],cc=null;
+ CL.forEach(function(l){var c=cleanB(l),y=c.match(/\b((?:19|20)\d\d)\b/),ps=c.replace(y?y[0]:"","").split(/\s*\|\s*/).map(function(x){return x.replace(/\(\s*\)/g,"").trim()}).filter(function(x){var k=x.match(CITY);return x&&!/^[A-Za-z ]+,\s*[A-Za-z ]+$/.test(x)&&!(k&&x.length-k[0].length<10)});
+  if(cc&&cb&&!BUL.test(l)){if(!cc.issuer&&ps[0]&&ps[0].length<80)cc.issuer=ps.join(", ");else cc.name=cap(cc.name+" "+ps.join(" | "));if(y&&!cc.year)cc.year=y[1];return}
+  cc={id:uid(),name:cap((ps[0]||"").replace(/[|,–—-]\s*$/,"")),issuer:cap(ps.slice(1).join(", ")),year:y?y[1]:""};cs.push(cc)});
+ r.certs=cs.filter(function(c){return c.name});
  r.title=(r.name?r.name.split(" ")[0]+"'s resume":"Imported resume");return r}
 var drop=$("drop"),fileIn=$("file");drop.onclick=function(){fileIn.click()};drop.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fileIn.click()}};
 ["dragenter","dragover"].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add("on")})});
