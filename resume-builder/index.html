@@ -156,10 +156,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;col
  .ws{grid-template-columns:1fr;padding:12px}.rail{position:static;display:flex;overflow-x:auto;gap:4px}.rail button{white-space:nowrap;width:auto}.rail hr{display:none}.bar{top:62px}.bar-in{padding:8px 12px}}
 @media print{
  @page{size:A4;margin:0}
- body{background:#fff}body *{visibility:hidden}
- #printArea,#printArea *{visibility:visible}
- #printArea{position:absolute;left:0;top:0}
- #printArea .page{box-shadow:none;margin:0}
+ html,body{background:#fff!important;margin:0}
+ body>*:not(#printOut){display:none!important}
+ #printOut{display:block!important}
+ #printOut .page{box-shadow:none;margin:0;min-height:0;width:210mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printOut .t-sidebar{min-height:296mm}
 }
 </style>
 </head>
@@ -267,6 +268,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;col
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm grad" type="button" data-start="scratch">New resume</button><button class="btn sm line" type="button" id="backupBtn">Back up all (.json)</button><label class="btn sm line" style="margin:0">Restore backup<input type="file" id="restore" accept=".json" hidden></label></div>
  <div style="text-align:right;margin-top:10px"><button class="btn sm line" type="button" data-close>Close</button></div></div></div>
 <div class="toast" id="toast"></div>
+<div id="printOut" hidden></div>
 
 <script>
 (function(){
@@ -434,7 +436,7 @@ $("restore").onchange=async function(){try{var arr=JSON.parse(await this.files[0
 /* ---------- download gate ---------- */
 var UNL="gsa_rb_unlock";
 function unlocked(){try{var u=JSON.parse(store(UNL)||"null");return u&&u.exp>Date.now()}catch(e){return false}}
-function doPrint(){var t=document.title;document.title=(R.name||"resume").replace(/[^\w ]+/g,"").trim().replace(/\s+/g,"_")+"_resume";window.print();setTimeout(function(){document.title=t},500)}
+function doPrint(){var po=$("printOut");po.innerHTML=render(R);po.querySelectorAll(".r-click").forEach(function(e){e.classList.remove("r-click")});var t=document.title;document.title=(R.name||"resume").replace(/[^\w ]+/g,"").trim().replace(/\s+/g,"_")+"_resume";window.print();setTimeout(function(){document.title=t},500)}
 $("dlBtn").onclick=function(){if(unlocked()){doPrint();return}$("dlMsg").textContent="";$("mDl").classList.add("on")};
 document.querySelectorAll("[data-dl]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-dl]").forEach(function(x){x.classList.toggle("on",x===b)});$("dlPay").hidden=b.dataset.dl!=="pay";$("dlMember").hidden=b.dataset.dl!=="member"}});
 async function unlock(body){$("dlMsg").className="msg";$("dlMsg").textContent="Checking…";
