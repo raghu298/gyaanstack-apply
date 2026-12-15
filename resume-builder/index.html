@@ -309,6 +309,7 @@ body.building .top nav{display:none}body.building .bar-in{max-width:1500px}
 .kw .chip{font:inherit;font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--text)}.kw .chip.n{border-style:dashed;color:var(--muted)}.kw .chip:hover{border-color:var(--accent);color:var(--accent)}
 [data-go][tabindex]:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .form .tpl .thumb .page{transform:none;position:static;margin:0;box-shadow:none}
+.payopts{display:grid;gap:8px}.popt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;text-decoration:none;color:var(--ink);background:#fff}.popt:hover{border-color:var(--gold);background:#fffaf0}.popt b{font-size:15px}.popt span{grid-column:1;font-size:12.5px;color:var(--muted)}.popt em{grid-row:1/3;grid-column:2;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;color:#1d1404;background:linear-gradient(180deg,#e2bd6a,#b88a2f);padding:4px 8px;border-radius:99px}
 @media(max-width:1560px){.steps{display:none}}.bar input.title{width:200px}.rail button{font-size:14px}.rail i.ready{padding:2px 0}
 @media(max-width:1180px){.ws{grid-template-columns:200px 1fr}.preview-col{grid-column:1/-1;position:static}}
 @media(max-width:900px){.hero,.anat,.cta-band{grid-template-columns:1fr}.mock{display:none}.tpl-grid,.steps3{grid-template-columns:1fr 1fr}.top nav{display:none}.anat-tip{position:static}}
@@ -436,9 +437,13 @@ body.building .top nav{display:none}body.building .bar-in{max-width:1500px}
 
 <div class="modal" id="mDl"><div class="modal-box" role="dialog" aria-modal="true" aria-label="Download your resume"><h3>Download your resume</h3><p>A4 PDF with selectable text, in the template you picked.</p><div id="dlReady"></div>
  <div class="tabs2"><button type="button" class="on" data-dl="pay">Pay ₹99</button><button type="button" data-dl="member">GyaanStack member</button></div>
- <div id="dlPay"><div class="price"><b>₹99</b><span>one download code, pay once on Topmate</span></div>
-  <a class="btn gold" id="payLink" href="https://topmate.io/gyaanstack" target="_blank" rel="noopener" style="width:100%">Pay ₹99 on Topmate →</a>
-  <p style="margin:12px 0 6px;font-size:14px">After paying you will see an unlock code. Enter it here:</p>
+ <div id="dlPay"><div class="price"><b>₹99</b><span>one-time, pay any way you like</span></div>
+  <div class="payopts">
+   <a class="popt" id="payLink" href="https://topmate.io/gyaanstack/2461016" target="_blank" rel="noopener"><b>Topmate</b><span>UPI or card · code shown right after payment</span><em>Fastest</em></a>
+   <a class="popt" href="https://buymeacoffee.com/aigyaanstack" target="_blank" rel="noopener"><b>Buy Me a Coffee</b><span>Pay ₹99, then WhatsApp us the receipt for your code</span></a>
+   <a class="popt" href="https://wa.me/918095036637?text=Hi%2C%20I%20want%20to%20pay%20%E2%82%B999%20for%20the%20GyaanStack%20resume%20download%20code" target="_blank" rel="noopener"><b>WhatsApp</b><span>Message us, pay by UPI, get the code in chat</span></a>
+  </div>
+  <p style="margin:12px 0 6px;font-size:14px">Have your unlock code? Enter it here:</p>
   <div class="row2"><div class="f" style="margin:0"><input id="code" aria-label="Unlock code" placeholder="Unlock code" autocapitalize="characters"></div><button class="btn" type="button" id="codeGo">Unlock</button></div></div>
  <div id="dlMember" hidden><p style="font-size:14px">Members of the GyaanStack library download free. Sign in with your gyaanstack.com username or email.</p>
   <div class="f"><input id="mu" aria-label="Username or email" placeholder="Username or email" autocomplete="username"></div><div class="f"><input id="mp" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password"></div>
@@ -778,8 +783,10 @@ function paintEx(){$("exGrid").innerHTML=EXAMPLES.filter(function(e){return e[2]
 document.querySelectorAll("[data-exg]").forEach(function(b){b.onclick=function(){EXG=b.dataset.exg;document.querySelectorAll("[data-exg]").forEach(function(x){x.classList.toggle("on",x===b)});EXK=EXAMPLES.find(function(e){return e[2]===EXG})[0];paintEx()}});
 window.addEventListener("load",function(){setTimeout(paintEx,150)});window.addEventListener("resize",function(){if(!document.body.classList.contains("building"))paintEx()});
 /* ---------- boot ---------- */
+var QC=(location.search.match(/[?&]code=([A-Za-z0-9-]{4,30})/)||[])[1];
 loadDB();
-if(location.hash==="#build"){var cid=store("gsa_rb_cur"),r0=DB.list.find(function(x){return x.id===cid})||DB.list[0];if(r0)openBuilder(r0)}
+if(QC){var rq=DB.list.find(function(x){return x.id===store("gsa_rb_cur")})||DB.list[0];if(rq){openBuilder(rq);$("code").value=QC.toUpperCase();$("dlReady").innerHTML=readiness();$("mDl").classList.add("on");toast("Code filled in. Tap Unlock to download.")}else{$("code").value=QC.toUpperCase();toast("Code saved. Build or open your resume, then tap Download PDF.");try{sessionStorage.setItem("gsa_rb_qc",QC)}catch(e){}}history.replaceState(null,"",location.pathname+location.hash)}
+else if(location.hash==="#build"){var cid=store("gsa_rb_cur"),r0=DB.list.find(function(x){return x.id===cid})||DB.list[0];if(r0)openBuilder(r0)}
 })();
 </script>
 </body>
