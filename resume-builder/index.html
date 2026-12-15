@@ -69,7 +69,7 @@ a{color:var(--accent)}button{font:inherit}
 .tpl:hover{transform:translateY(-4px);border-color:var(--accent)}
 .tpl .thumb{height:250px;overflow:hidden;background:var(--card2);position:relative;border-bottom:1px solid var(--line)}
 .tpl .thumb .page{transform:scale(.36);transform-origin:top left;position:absolute;left:50%;margin-left:-143px;top:14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.25);pointer-events:none}
-.tpl .meta{padding:12px 14px}.tpl b{display:block;color:var(--ink)}.tpl span{font-size:13px;color:var(--muted)}
+.tpl .meta{padding:12px 14px}.tpl .meta b{display:block;color:var(--ink)}.tpl .meta span{font-size:13px;color:var(--muted)}
 .anat{display:grid;grid-template-columns:1fr 330px;gap:26px;margin-top:24px;align-items:start}
 .anat-doc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;overflow:hidden}
 .anat-doc .page{transform-origin:top left;box-shadow:none;border:0}
@@ -265,6 +265,42 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;col
 .anat-doc{padding-left:78px!important;background:var(--card) linear-gradient(rgba(11,31,58,.03) 1px,transparent 1px) 0 0/28px 28px}
 .mark{width:44px;height:44px;font-size:17px;background:#fff;border:2.5px solid #e3cf9e!important;color:var(--accent)!important;box-shadow:0 8px 18px -8px rgba(160,122,44,.55);left:16px!important}
 .mark.on{background:#fff7e6!important;border-color:var(--gold)!important}
+
+/* ---- design review pass ---- */
+#home>.wrap>.hero:first-child{margin-top:0}
+.hero:before{right:auto;left:50%;top:-60px;width:100vw;height:calc(100% + 120px);transform:translateX(-50%);background:linear-gradient(115deg,#fff 0%,#f7f8fa 38%,#e8eef7 62%,#d9e2ef);opacity:1}
+.hero:after{content:"";position:absolute;left:50%;top:-60px;width:100vw;height:calc(100% + 120px);transform:translateX(-50%);background:linear-gradient(rgba(11,31,58,.04) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(11,31,58,.04) 1px,transparent 1px) 0 0/32px 32px;z-index:-1;pointer-events:none}
+.hero h1{font-weight:800;font-size:clamp(36px,4.6vw,60px);letter-spacing:-.045em}
+.hero h1 em{background:linear-gradient(180deg,#e2bd6a,#a87a24);-webkit-background-clip:text;background-clip:text;font-weight:800}
+.sec-h h2{font-size:clamp(28px,3.6vw,48px);font-weight:800;letter-spacing:-.04em}.sec-h h2 em{background:linear-gradient(180deg,#e2bd6a,#a87a24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 28px -14px rgba(6,23,44,.7)}
+.hero .ctas .btn{padding:14px 34px;border-radius:15px;font-weight:800}.btn.line{background:#fffdf7;border-color:#d4b26a}
+.mock{padding:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);border-radius:30px;box-shadow:0 40px 80px -40px rgba(7,20,38,.35);gap:0}
+.mock-side{border-radius:18px 0 0 18px}.mock-doc{background:#fff;border-radius:0 18px 18px 0}.mock-float{right:22px;bottom:22px;padding:7px 12px;font-size:12px}
+.stats{border-top:1px solid var(--line);padding-top:18px;gap:14px}.stats div{border:0!important;background:none!important;padding:0;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center}
+.stats div i{grid-row:1/3;width:40px;height:40px;border-radius:11px;background:#fff7e6;border:1px solid #f1dfb7;display:flex;align-items:center;justify-content:center}.stats div i svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stats b{font-size:20px}.stats span{font-size:10px}
+.path{position:relative;box-shadow:0 18px 48px rgba(7,20,38,.09);padding:18px}.path:after{content:"→";position:absolute;top:16px;right:16px;color:var(--muted);font-weight:700}.path em{color:var(--ink)}
+.path .ic{background:#fff;border:1.5px solid #e3cf9e;width:40px;height:40px}
+.tpl-grid{grid-template-columns:repeat(4,1fr);gap:16px}.tpl{border-top:2px solid transparent;border-image:linear-gradient(90deg,transparent,#c99a3e,transparent) 1;border-radius:0;box-shadow:0 18px 40px -30px rgba(7,20,38,.35)}
+.tpl-grid .tpl .thumb{height:300px}.tpl-grid .tpl .thumb .page{transform:scale(.3);margin-left:-119px}
+.tpl .meta b{font-size:14px;font-weight:800}.tpl .meta span{font-size:11.5px}
+.anat-doc{background:#fff!important;box-shadow:0 30px 60px -30px rgba(7,20,38,.25)}
+.cta-band{padding:48px;background:linear-gradient(135deg,#06142b,#0b2245 60%,#10305c)}.cta-band h2{font-size:34px;line-height:1.12;font-weight:800}.cta-band .btns{align-items:flex-start}
+.ft{border-top:1px solid var(--line);background:#fff;margin-top:40px;padding:0;color:#475569;font-size:14px}
+.ftg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:56px 20px 24px}.ftg p{margin:12px 0 16px;max-width:320px}.ftb{display:flex;gap:8px;flex-wrap:wrap}
+.ft h6{margin:4px 0 14px;font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}.ftg>div>a:not(.brand):not(.btn){display:block;color:#475569;text-decoration:none;margin:0 0 9px}.ftg>div>a:not(.btn):hover{color:var(--ink)}
+.ftl{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:18px 20px 30px;font-size:13px}.ftl a{color:#475569;text-decoration:none}
+body.building .top nav,body.building .top-r{display:none}body.building .bar-in{max-width:1500px}
+.rail i.todo{color:var(--accent);background:#fff7e6}.rail .wshead .dot{color:#e7c77f}.rail .wshead .dot:before{background:#e7c77f}
+.f input:placeholder-shown,.f textarea:placeholder-shown{background:#f8fafc;border-color:#e2e8f0}
+.bar select{appearance:none;-webkit-appearance:none;border-radius:12px;padding:8px 34px 8px 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230b1f3a' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center}
+.bar input.title{text-overflow:ellipsis}
+.pv-wrap{background-color:#eef2f7!important}
+.ex-pv{padding-bottom:70px}.ex-pv .use{left:16px;right:16px;bottom:14px;width:auto}
+@media(max-width:900px){.tpl-grid{grid-template-columns:1fr 1fr}.ftg{grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:640px){.hero .ctas .btn{flex:1 1 100%}.tpl-grid{grid-template-columns:1fr}.ftg{grid-template-columns:1fr}.hero>div>div:first-child .pill:not(.dk){display:none}.cta-band{padding:28px}}
+.hero h1,.sec-h h2{text-wrap:balance}.t-sidebar .r-left .r-skills span{background:rgba(255,255,255,.06);color:#e2e8f0;border-color:#28445a}.cta-band .btn.grad{background:linear-gradient(180deg,#e2bd6a,#b88a2f);color:#1d1404}
 @media(max-width:1560px){.steps{display:none}}.bar input.title{width:200px}.rail button{font-size:14px}.rail i.ready{padding:2px 0}
 @media(max-width:1180px){.ws{grid-template-columns:200px 1fr}.preview-col{grid-column:1/-1;position:static}}
 @media(max-width:900px){.hero,.anat,.cta-band{grid-template-columns:1fr}.mock{display:none}.tpl-grid,.steps3{grid-template-columns:1fr 1fr}.top nav{display:none}.anat-tip{position:static}}
@@ -304,7 +340,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;col
      <button class="path" type="button" data-start="import"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg></div><b>Import your resume</b><span>PDF, Word or text. Read in your browser, sorted into sections.</span><em>Upload a file →</em></button>
      <button class="path" type="button" data-start="tailor"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><b>Tailor to a job</b><span>Paste a job post and see which of its keywords your resume covers.</span><em>Paste a job post →</em></button>
     </div>
-    <div class="stats"><div><b>6</b><span>templates</span></div><div><b>Live</b><span>ATS check</span></div><div><b>0</b><span>files uploaded</span></div><div><b>12</b><span>role examples</span></div></div>
+    <div class="stats"><div><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></i><b>7</b><span>templates</span></div><div><i><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></i><b>Live</b><span>ATS check</span></div><div><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></i><b>0</b><span>files uploaded</span></div><div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></i><b>12</b><span>role examples</span></div></div>
    </div>
    <div class="mock" aria-hidden="true">
     <div class="mock-side"><div class="lab">Your resume</div><div class="mock-ring"><b>92</b><span>ATS check</span></div>
@@ -317,7 +353,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;col
    </div>
   </section>
 
-  <div class="sec-h" id="templates"><span class="pill">Resume templates</span><h2>Six layouts, <em>one resume</em></h2><p>Switch templates at any time. Your content stays the same, only the layout changes.</p></div>
+  <div class="sec-h" id="templates"><span class="pill">Resume templates</span><h2>Seven layouts, <em>one resume</em></h2><p>Switch templates at any time. Your content stays the same, only the layout changes.</p></div>
   <div class="tpl-grid" id="tplGrid"></div>
 
   <div class="sec-h" id="examples"><span class="pill">Examples by role</span><h2>Start from a resume <em>written for your job</em></h2><p>Pick a role, look at a complete example, and use it as your starting draft. Replace every detail with your own.</p></div>
@@ -355,7 +391,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;col
   <section class="cta-band"><div><h2>Want a resume written for each job automatically?</h2><p>GyaanStack Apply, the free open-source app, writes a tailored resume and cover letter for every posting from your profile, marks gaps instead of inventing skills, and tracks every application.</p></div>
    <div class="btns"><a class="btn grad" href="/#install">Get the Apply app (free)</a><button class="btn line" type="button" data-start="scratch">Use the builder</button></div></section>
  </div>
- <footer><div class="wrap">GyaanStack Apply · <a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · <a href="https://gyaanstack.com/">GyaanStack library</a> · <a href="https://blog.gyaanstack.com/linkedin-profile-check/">LinkedIn profile check</a></div></footer>
+ <footer class="ft"><div class="wrap ftg">
+  <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>GyaanStack <em>Apply</em></span></a><p>Build, check and tailor your resume in the browser. Nothing is uploaded.</p><div class="ftb"><button class="btn sm" type="button" data-start="scratch">Start building</button><a class="btn sm line" href="/#install">Get the Apply app</a></div></div>
+  <div><h6>Builder</h6><a href="#templates">Templates</a><a href="#examples">Examples by role</a><a href="#anatomy">Resume guide</a><a href="#how">How it works</a></div>
+  <div><h6>GyaanStack</h6><a href="https://gyaanstack.com/">Library</a><a href="https://blog.gyaanstack.com/">Articles</a><a href="https://videos.gyaanstack.com/">Videos</a><a href="/">Apply app</a></div>
+  <div><h6>Free tools</h6><a href="https://blog.gyaanstack.com/linkedin-profile-check/">LinkedIn profile check</a><a href="https://blog.gyaanstack.com/skills-test/">GenAI skills test</a><a href="https://blog.gyaanstack.com/tools/">All free tools</a><a href="/privacy.html">Privacy</a></div>
+ </div><div class="wrap ftl"><span>© 2026 GyaanStack</span><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></div></footer>
 </main>
 
 <div id="builder">
@@ -368,6 +409,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;col
   <div class="grow"></div>
   <span class="saved" id="savedTag"></span><span class="pgc" id="pgCount">1 page</span>
   <button type="button" class="atspill" id="atsPill" title="Show ATS check"><b id="atsBadge">0</b>ATS check</button>
+  <button class="btn sm line" type="button" id="myResumes2">My resumes</button>
   <button class="btn sm line" type="button" id="dupBtn" title="Save a copy, for example one per job">Save a copy</button>
   <button class="btn sm grad" type="button" id="dlBtn">Download PDF</button>
  </div></div>
@@ -413,11 +455,11 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},2200)}
 function uid(){return Math.random().toString(36).slice(2,9)}
 var TPL=[["classic","ATS Classic","Single column, safest for ATS"],["signature","Signature","Centred name, gold accents"],["sidebar","Modern Sidebar","Two columns, skills on the left"],["compact","Compact","Fits more on one page"],["exec","Executive","Serif, centred heading"],["fresher","Fresher","Colour header for early career"],["mono","Tech Mono","Code-style for engineers"]];
-var COLORS=["#0b7a6b","#2563eb","#7c3aed","#be123c","#b45309","#0f172a"],CNAME={"#0b7a6b":"Teal","#2563eb":"Blue","#7c3aed":"Purple","#be123c":"Red","#b45309":"Amber","#0f172a":"Black"};
+var COLORS=["#1e3a8a","#0b1f3a","#a07a2c","#0b7a6b","#2563eb","#7c3aed","#be123c"].slice(0,7),CNAME={"#1e3a8a":"Royal blue","#0b1f3a":"Navy","#a07a2c":"Gold","#0b7a6b":"Teal","#2563eb":"Blue","#7c3aed":"Purple","#be123c":"Red"};
 var VERBS=["spearheaded","engineered","streamlined","partnered","ran","cut","built","made","set","fixed","rebuilt","redesigned","defined","negotiated","sold","closed","taught","trained","hired","planned","tested","wrote","published","presented","researched","modelled","modeled","forecast","audited","supported","handled","served","achieved","doubled","tripled","halved","reduced","expanded","introduced","standardised","standardized","consolidated","refactored","debugged","shipped","owned","built","shipped","designed","led","launched","reduced","cut","improved","increased","automated","deployed","migrated","scaled","created","developed","implemented","owned","delivered","trained","fine-tuned","evaluated","saved","managed","drove","wrote","architected","optimised","optimized","integrated","mentored","analysed","analyzed","resolved","grew","raised","won","organised","organized","coordinated","established"];
 var STD={summary:"Summary",experience:"Experience",projects:"Projects",skills:"Skills",education:"Education",certs:"Certifications"};
-function blank(){return {id:uid(),title:"My resume",tpl:"classic",color:"#0b7a6b",style:{font:"inter",size:"m",space:"n"},name:"",role:"",email:"",phone:"",location:"",links:"",summary:"",experience:[],projects:[],skills:"",education:[],certs:[],jd:"",updated:Date.now()}}
-function sample(){return {id:uid(),title:"Sample",tpl:"classic",color:"#0b7a6b",name:"Your Name",role:"GenAI Engineer",email:"you@email.com",phone:"+91 98xxx xxxxx",location:"Bengaluru",links:"linkedin.com/in/you · github.com/you",
+function blank(){return {id:uid(),title:"My resume",tpl:"classic",color:"#1e3a8a",style:{font:"inter",size:"m",space:"n"},name:"",role:"",email:"",phone:"",location:"",links:"",summary:"",experience:[],projects:[],skills:"",education:[],certs:[],jd:"",updated:Date.now()}}
+function sample(){return {id:uid(),title:"Sample",tpl:"classic",color:"#1e3a8a",name:"Your Name",role:"GenAI Engineer",email:"you@email.com",phone:"+91 98xxx xxxxx",location:"Bengaluru",links:"linkedin.com/in/you · github.com/you",
  summary:"GenAI engineer with 5 years of backend experience. I build RAG assistants and AI agents that teams use daily, and I measure them with evaluation sets before they ship.",
  experience:[{id:uid(),role:"Senior Software Engineer",org:"Acme Retail",start:"2022",end:"Present",loc:"Bengaluru",bullets:"Built a RAG assistant over 12,000 support articles with LangGraph and pgvector, used by 300 agents\nCut average answer time from 6 minutes to 40 seconds\nAdded an evaluation set of 200 real questions that blocks releases below 90% accuracy\nReduced LLM spend by 38% with prompt caching and model routing"},
   {id:uid(),role:"Software Engineer",org:"Payments Co",start:"2019",end:"2022",loc:"Pune",bullets:"Shipped Python and FastAPI services handling 2 million requests a day\nAutomated release checks, cutting deploy time from 40 to 8 minutes"}],
@@ -427,7 +469,7 @@ function sample(){return {id:uid(),title:"Sample",tpl:"classic",color:"#0b7a6b",
 /* storage */
 var DB={list:[],cur:null};
 function norm(r){if(!r||typeof r!=="object")return null;var b=blank(),o={};Object.keys(b).forEach(function(k){var v=r[k];if(Array.isArray(b[k]))o[k]=Array.isArray(v)?v.filter(function(x){return x&&typeof x==="object"}).map(function(x){var y={};Object.keys(x).forEach(function(f){y[f]=f==="id"?String(x[f]).replace(/[^a-z0-9]/gi,"").slice(0,20)||uid():String(x[f]==null?"":x[f])});if(!y.id)y.id=uid();return y}):[];else if(k==="updated")o[k]=+v||Date.now();else o[k]=v==null?b[k]:String(v)});
- o.id=String(r.id||"").replace(/[^a-z0-9]/gi,"").slice(0,20)||uid();if(!TPL.some(function(t){return t[0]===o.tpl}))o.tpl="classic";if(!/^#[0-9a-f]{6}$/i.test(o.color))o.color="#0b7a6b";
+ o.id=String(r.id||"").replace(/[^a-z0-9]/gi,"").slice(0,20)||uid();if(!TPL.some(function(t){return t[0]===o.tpl}))o.tpl="classic";if(!/^#[0-9a-f]{6}$/i.test(o.color))o.color="#1e3a8a";
  var st=r.style&&typeof r.style==="object"?r.style:{};o.style={font:["inter","arial","serif","georgia"].indexOf(st.font)>=0?st.font:"inter",size:["sm","m","lg"].indexOf(st.size)>=0?st.size:"m",space:["tight","n","airy"].indexOf(st.space)>=0?st.space:"n"};return o}
 function loadDB(){try{var l=JSON.parse(store("gsa_rb_v1")||"[]");DB.list=Array.isArray(l)?l.map(norm).filter(Boolean):[]}catch(e){DB.list=[]}}
 function saveDB(){R.updated=Date.now();var sv=$("savedTag");if(sv){sv.textContent="Saved";clearTimeout(sv._t);sv._t=setTimeout(function(){sv.textContent=""},1600)}var i=DB.list.findIndex(function(x){return x.id===R.id});if(i<0)DB.list.unshift(R);else DB.list[i]=R;store("gsa_rb_v1",JSON.stringify(DB.list));store("gsa_rb_cur",R.id)}
@@ -694,7 +736,7 @@ $("impGo").onclick=function(){var t=$("pasteText").value;if(t.trim())finishImpor
 function paintList(){$("listBox").innerHTML=DB.list.length?DB.list.map(function(r){var a=ats(r);return '<div class="item" style="display:flex;align-items:center;gap:10px"><b style="flex:1;color:var(--ink)">'+esc(r.title||"Resume")+'<br><span style="font-weight:500;font-size:12.5px;color:var(--muted)">'+new Date(r.updated).toLocaleString()+' · ATS '+a.score+'</span></b><button class="btn sm" type="button" data-open="'+esc(r.id)+'">Open</button><button class="ib" type="button" data-rm="'+esc(r.id)+'" title="Delete" aria-label="Delete '+esc(r.title||"resume")+'">✕</button></div>'}).join(""):'<p>No saved resumes yet.</p>';
  $("listBox").querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(){var r=DB.list.find(function(x){return x.id===b.dataset.open});closeModals();openBuilder(r)}});
  $("listBox").querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){if(!confirm("Delete this resume from this browser?"))return;var rid=b.dataset.rm;DB.list=DB.list.filter(function(x){return x.id!==rid});store("gsa_rb_v1",JSON.stringify(DB.list));if(R&&R.id===rid){clearTimeout(saveT);R=null;try{localStorage.removeItem("gsa_rb_cur")}catch(e){}closeBuilder()}paintList()}})}
-$("myResumes").onclick=function(){paintList();$("mList").classList.add("on")};
+$("myResumes").onclick=$("myResumes2").onclick=function(){paintList();$("mList").classList.add("on")};
 $("backupBtn").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DB.list,null,1)],{type:"application/json"}));a.download="gyaanstack-resumes.json";a.click()};
 $("restore").onchange=async function(){var inp=this;try{var arr=JSON.parse(await inp.files[0].text());if(!Array.isArray(arr))throw 0;var add=arr.map(norm).filter(function(r){return r&&(r.name||r.title)});if(!add.length)throw 0;var n=0;add.forEach(function(r){if(!DB.list.some(function(x){return x.id===r.id})){DB.list.push(r);n++}});store("gsa_rb_v1",JSON.stringify(DB.list));paintList();toast(n?"Restored "+n+" resume"+(n>1?"s":""):"Those resumes are already here")}catch(e){toast("That file is not a resume backup")}inp.value=""};
 /* ---------- download gate ---------- */
