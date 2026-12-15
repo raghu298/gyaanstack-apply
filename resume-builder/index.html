@@ -154,6 +154,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;col
 .page .r-org{color:#374151;font-style:italic;font-size:12.5px}
 .page ul{margin:4px 0 0;padding-left:18px}.page li{margin:2px 0}
 .page .r-skills{display:flex;flex-wrap:wrap;gap:5px}.page .r-skills{gap:6px}.page .r-skills span{border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:600;color:#334155}
+.page .r-a{color:inherit;text-decoration:none}.t-pro .r-a{color:#1f5fbf}.page .r-sgl{font-size:11.5px;font-weight:700;color:#334155;margin:6px 0 4px}.page .r-sgl:first-child{margin-top:0}.t-sidebar .r-left .r-sgl{color:#cbd5e1}.t-sidebar .r-left .r-contact{font-size:11px}.t-sidebar .r-left .r-row{flex-direction:column;gap:0}.t-sidebar .r-left .r-row span{white-space:normal}.page .r-row b{min-width:0}.page .r-sktx{font-size:11.5px;line-height:1.55;margin-bottom:6px}
 .page .r-click{cursor:pointer;border-radius:4px}.page .r-click:hover{outline:1.5px dashed var(--rc);outline-offset:3px}
 .page .empty{color:#9ca3af;font-style:italic}
 /* templates */
@@ -522,8 +523,12 @@ function popSkills(){var r=(R.role+" "+R.summary).toLowerCase();
  if(/test|qa|quality/.test(r))return ["Selenium/Playwright","Java","Python","REST APIs","SQL","CI/CD","Jira","Agile","Git"];
  if(/product|manager|program/.test(r))return ["Stakeholder management","Agile","Jira","SQL","A/B testing","Data analysis","Excel","Leadership"];
  return ["Java","Python","JavaScript","SQL","Git","REST APIs","React","Node.js","Spring Boot","Docker","AWS","Linux","Agile","Data analysis","Excel"]}
-function skillsList(t){return String(t||"").split(/[,\n;|•]+/).map(function(x){return x.trim()}).filter(Boolean)}
-function head(r,cls){var c=[r.email,r.phone,r.location].concat(String(r.links||"").split(/\s*[·|,]\s*|\n/)).filter(function(x){return x&&x.trim()}).map(function(x){return "<span>"+esc(x.trim())+"</span>"}).join(r.tpl==="pro"?'<i class="sep"> | </i>':'<i class="sep"> • </i>');
+function skillGroups(t){return String(t||"").split(/\n+/).map(function(l){var m=l.match(/^\s*([^:,;]{2,60}):\s*(.*)$/);return {label:m?m[1].trim():"",items:(m?m[2]:l).split(/[,;|•]+/).map(function(x){return x.trim()}).filter(Boolean)}}).filter(function(g){return g.items.length})}
+function skillsList(t){var o=[];skillGroups(t).forEach(function(g){o=o.concat(g.items)});return o}
+function head(r,cls){var PRO=r.tpl==="pro",L=String(r.links||"").split(/\s*[·|,]\s*|\n/).map(function(x){return x.trim()}).filter(Boolean),href=function(x){return /^https?:/i.test(x)?x:"https://"+x},
+ lk=L.map(function(x){var t=PRO&&/linkedin\.com/i.test(x)?"LinkedIn":PRO&&/github\.com/i.test(x)?"GitHub":x;return '<span><a class="r-a" href="'+esc(href(x))+'">'+esc(t)+'</a></span>'}),
+ em=r.email?'<span><a class="r-a" href="mailto:'+esc(r.email.trim())+'">'+esc(r.email.trim()).replace("@","@<wbr>")+'</a></span>':"",ph=r.phone?"<span>"+esc(r.phone.trim())+"</span>":"",lo=r.location?"<span>"+esc(r.location.trim())+"</span>":"",
+ c=(PRO?[lo,ph,em]:[em,ph,lo]).concat(lk).filter(Boolean).join(PRO?'<i class="sep"> | </i>':'<i class="sep"> • </i>');
  return '<div class="r-head r-click" data-go="personal"><div class="r-name">'+(r.name?esc(r.name):'<span class="empty">Your name</span>')+'</div>'+(r.role?'<div class="r-title">'+esc(r.role)+'</div>':"")+'<div class="r-contact">'+c+'</div></div>'}
 function bulHTML(t){var o="",open=false;lines(t).forEach(function(x){if(isSub(x)){if(open){o+="</ul>";open=false}o+='<div class="r-sub">'+esc(x.slice(0,-1))+'</div>';return}if(!open){o+="<ul>";open=true}o+="<li>"+emph(x)+"</li>"});return o+(open?"</ul>":"")}
 function isAward(c){return !c.issuer&&/\b(award|recogni[sz]|winner|hackathon|achiever|honou?r|medal|rank(ed)?|mvp)\b/i.test(c.name)}
@@ -531,17 +536,17 @@ var PROH={summary:"Professional Summary",experience:"Professional Experience",pr
 function secHTML(r,k){var h="",PRO=r.tpl==="pro";
  if(PRO&&(k==="certs"||k==="awards")){var cs=r.certs.filter(function(c){return k==="awards"?isAward(c):!isAward(c)});if(cs.length)h="<ul>"+cs.map(function(c){return "<li>"+esc([c.name,c.issuer,c.year].filter(Boolean).join(" | "))+"</li>"}).join("")+"</ul>";return h?'<div class="r-sec r-click" data-go="certs"><h5>'+PROH[k]+'</h5>'+h+'</div>':""}
  if(PRO&&k==="summary"&&r.summary.trim())return '<div class="r-sec r-click" data-go="summary"><h5>'+PROH.summary+'</h5><ul><li>'+esc(r.summary)+'</li></ul></div>';
- if(PRO&&k==="skills"&&skillsList(r.skills).length)return '<div class="r-sec r-click" data-go="skills"><h5>'+PROH.skills+'</h5><ul><li>'+skillsList(r.skills).map(esc).join(" | ")+'</li></ul></div>';
+ if(PRO&&k==="skills")return skillGroups(r.skills).map(function(g){return '<div class="r-sec r-click" data-go="skills"><h5>'+esc(g.label||PROH.skills)+'</h5><ul><li>'+g.items.map(esc).join(" | ")+'</li></ul></div>'}).join("");
  if(PRO&&k==="education"&&r.education.length)return '<div class="r-sec r-click" data-go="education"><h5>'+PROH.education+'</h5><ul>'+r.education.map(function(e){return "<li>"+esc(e.degree||"Degree")+"<br>"+esc([e.school,[e.start,e.end].filter(Boolean).join(" – ")].filter(Boolean).join(" | "))+(e.detail?"<br>"+esc(e.detail).replace(/\n/g,"<br>"):"")+"</li>"}).join("")+'</ul></div>';
  if(k==="summary"&&r.summary.trim())h='<p style="margin:0">'+emph(" "+r.summary).slice(1)+'</p>';
  if(k==="experience"&&r.experience.length)h=r.experience.map(function(e){var dt=[e.start,e.end].filter(Boolean).join(" – "),top=PRO?'<div class="r-row r-line"><b>'+esc([e.org,e.role||"Role",e.loc,dt].filter(Boolean).join(" | "))+'</b></div>':'<div class="r-row"><b>'+esc(e.role||"Role")+'</b><span>'+esc(dt)+'</span></div><div class="r-org">'+esc([e.org,e.loc].filter(Boolean).join(", "))+'</div>';return '<div class="r-item">'+top+bulHTML(e.bullets)+'</div>'}).join("");
  if(k==="projects"&&r.projects.length)h=r.projects.map(function(p){return '<div class="r-item"><div class="r-row"><b>'+esc(p.name||"Project")+'</b><span>'+esc(p.link||"")+'</span></div>'+(p.desc?'<div>'+esc(p.desc)+'</div>':"")+'</div>'}).join("");
- if(k==="skills"&&skillsList(r.skills).length)h='<div class="r-skills">'+skillsList(r.skills).map(function(s){return "<span>"+esc(s)+"</span>"}).join("")+'</div>';
+ if(k==="skills"&&skillsList(r.skills).length)h=skillGroups(r.skills).map(function(g){return (g.label?'<div class="r-sgl">'+esc(g.label)+'</div>':"")+(r.tpl==="sidebar"&&skillsList(r.skills).length>14?'<div class="r-sktx">'+g.items.map(esc).join(" · ")+'</div>':'<div class="r-skills">'+g.items.map(function(s){return "<span>"+esc(s)+"</span>"}).join("")+'</div>')}).join("");
  if(k==="education"&&r.education.length)h=r.education.map(function(e){return '<div class="r-item"><div class="r-row"><b>'+esc(e.degree||"Degree")+'</b><span>'+esc([e.start,e.end].filter(Boolean).join(" – "))+'</span></div><div class="r-org">'+esc(e.school||"")+'</div>'+(e.detail?'<div>'+esc(e.detail).replace(/\n/g,"<br>")+'</div>':"")+'</div>'}).join("");
  if(k==="certs"&&r.certs.length)h=r.certs.map(function(c){return '<div class="r-item"><div class="r-row"><b>'+esc(c.name||"Certification")+'</b><span>'+esc(c.year||"")+'</span></div><div class="r-org">'+esc(c.issuer||"")+'</div></div>'}).join("");
  return h?'<div class="r-sec r-click" data-go="'+k+'"><h5>'+(PRO?PROH[k]:STD[k])+'</h5>'+h+'</div>':""}
 function render(r){var st=r.style||{},cls="page t-"+r.tpl+(st.font&&st.font!=="inter"?" f-"+st.font:"")+(st.size&&st.size!=="m"?" s-"+st.size:"")+(st.space&&st.space!=="n"?" sp-"+st.space:""),body;
- if(r.tpl==="sidebar"){body='<div class="r-left">'+head(r)+secHTML(r,"skills")+secHTML(r,"education")+secHTML(r,"certs")+'</div><div class="r-main">'+["summary","experience","projects"].map(function(k){return secHTML(r,k)}).join("")+'</div>'}
+ if(r.tpl==="sidebar"){body='<div class="r-left">'+head(r)+secHTML(r,"skills")+secHTML(r,"education")+'</div><div class="r-main">'+["summary","experience","projects","certs"].map(function(k){return secHTML(r,k)}).join("")+'</div>'}
  else if(r.tpl==="pro")body=head(r)+["summary","skills","experience","projects","awards","education","certs"].map(function(k){return secHTML(r,k)}).join("");
  else body=head(r)+(r.tpl==="fresher"?["summary","education","projects","experience","skills","certs"]:["summary","experience","projects","skills","education","certs"]).map(function(k){return secHTML(r,k)}).join("");
  return '<div class="'+esc(cls)+'" style="--rc:'+esc(r.color)+'">'+body+'</div>'}
@@ -597,7 +602,7 @@ function paintForm(){var h="";
  if(SEC==="experience")h='<h2>Experience</h2><p class="hint">Newest first. One bullet per line: start with what you did, end with what changed (a number if you have one).</p>'+itemsHTML("experience",R.experience,function(e){return '<div class="row2">'+field("Role","role","Senior Software Engineer","",e)+field("Company","org","Acme","",e)+'</div><div class="row2">'+field("Start","start","2022","",e)+field("End","end","Present","",e)+'</div>'+field("Location","loc","Bengaluru","",e)+field("Bullets (one per line)","bullets","Built …, which cut … from … to …","area",e)+'<details class="ideas"><summary>Bullet ideas</summary><div class="kw">'+IDEAS.map(function(x,i){return '<button type="button" class="chip" data-idea="'+i+'">'+esc(x)+'</button>'}).join("")+'</div><p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">Tap one to add it, then replace the [brackets] with your real details.</p></details>'},function(e){return [e.role,e.org].filter(Boolean).join(" · ")});
  if(SEC==="projects")h='<h2>Projects</h2><p class="hint">Working projects with a link are the strongest proof for engineering roles.</p>'+itemsHTML("projects",R.projects,function(p){return field("Project name","name","Mock interview agent","",p)+field("Link","link","github.com/you/project","",p)+field("What it does and one result","desc","…","area",p)},function(p){return p.name});
  if(SEC==="skills"){var have=keywordsIn(R.skills),jm=R.jd.trim()?ats(R).missing:[],pop=popSkills().filter(function(k){return have.indexOf(k)<0&&jm.indexOf(k)<0}).slice(0,16);
-  h='<h2>Skills</h2><p class="hint">Comma separated. Put the ones the job asks for first, and list only skills you can talk about in an interview.</p>'+field("Skills","skills","Python, LLMs, RAG, FastAPI, Docker, AWS","area")
+  h='<h2>Skills</h2><p class="hint">Comma separated. Put the ones the job asks for first, and list only skills you can talk about in an interview. For groups, one line each: <i>Core Competencies: Agentic AI, RAG</i>.</p>'+field("Skills","skills","Python, LLMs, RAG, FastAPI, Docker, AWS","area")
   +(jm.length?'<div class="f"><label>Missing from the job post · tap to add if true</label><div class="kw">'+jm.map(function(k){return '<button type="button" class="chip n" data-addsk="'+esc(k)+'">+ '+esc(k)+'</button>'}).join("")+'</div></div>':"")
   +'<div class="f"><label>Common skills · tap to add</label><div class="kw">'+pop.map(function(k){return '<button type="button" class="chip" data-addsk="'+esc(k)+'">+ '+esc(k)+'</button>'}).join("")+'</div></div>'}
  if(SEC==="education")h='<h2>Education</h2>'+itemsHTML("education",R.education,function(e){return field("Degree","degree","B.Tech, Computer Science","",e)+field("College","school","…","",e)+'<div class="row2">'+field("Start","start","2015","",e)+field("End","end","2019","",e)+'</div>'+field("Details (optional, one per line)","detail","CGPA, thesis, awards","area",e)},function(e){return e.degree});
@@ -762,15 +767,17 @@ function q_same(t){return /,\s*(computer|information|electrical|electronics|mech
 function cleanB(x){return x.replace(/^[\s\-•*·▪►–●○◦■□➢➤✓✔→-]*(?:\d{1,2}[.)]\s+)?/,"").trim()}
 function cap(x){return x.replace(/\s+/g," ").trim()}
 function parse(text){var r=blank(),L=text.split(/\r?\n/).map(function(x){return x.replace(/ /g," ").trim()}).filter(function(x){return x&&!/^[\s\-_=•·|]+$/.test(x)}),cur="top",buf={top:[],summary:[],experience:[],projects:[],skills:[],education:[],certs:[],other:[]};
- L.forEach(function(l){var k=headOf(l);if(k)cur=k;else buf[cur].push(l)});
+ L.forEach(function(l){var k=headOf(l);if(k){cur=k;if(k==="skills")buf.skills.push("\u0001"+l.replace(/[:\-–|]+$/,"").trim())}else buf[cur].push(l)});
  var all=L.join("\n"),em=all.match(/[\w.+-]+@[\w-]+\.[\w.]+/),li=buf.top.join(" ").match(/((?:www\.)?linkedin\.com\/in\/[\w\-%]+|github\.com\/[\w-]+|[\w-]+\.(?:dev|me|io)(?:\/[\w-]*)?)/gi);
  var phs=all.match(/\+?\(?\d[\d\s().-]{8,16}\d/g)||[],ph=phs.find(function(x){var d=x.replace(/\D/g,"");return d.length>=10&&d.length<=13&&!/^(19|20)\d\d\s*[-–—]\s*(19|20)\d\d$/.test(x.trim())});
  r.email=em?em[0]:"";r.phone=ph?ph.trim():"";r.links=li?li.map(function(x){return x.replace(/^www\./i,"")}).filter(function(x,i,a){return a.indexOf(x)===i}).join(" · "):"";
- var top=buf.top.filter(function(x){return !/^(curriculum vitae|resume|cv|bio-?data)$/i.test(x)}),city=(buf.top.join(" ")).match(CITY);r.location=city?city[1]:"";
+ var top=buf.top.filter(function(x){return !/^(curriculum vitae|resume|cv|bio-?data)$/i.test(x)}),city=(buf.top.join(" ")).match(new RegExp(CITY.source+"(,\\s*(?:India|USA|UK|UAE|Singapore))?","i"));r.location=city?city[1]+(city[2]||""):"";
  var info=top.filter(function(x){return !(r.email&&x.indexOf(r.email)>=0)&&!(r.phone&&x.indexOf(r.phone)>=0)&&!/linkedin|github|https?:/i.test(x)});
- r.name=cap((info[0]||"").split(/\s*[|,]\s*/)[0]).slice(0,60);if(r.name===r.name.toUpperCase())r.name=r.name.toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase()});var rl=info[1]||"";r.role=(rl&&rl.length<70&&!/@|\d{5}/.test(rl)&&!CITY.test(rl)||rl&&rl.split(/\s*\|\s*/).length>1&&!/@/.test(rl))?cap(rl.split(/\s*\|\s*/)[0]):"";if(r.role&&CITY.test(r.role)&&r.role.length<20)r.role="";
+ r.name=cap((info[0]||"").split(/\s*[|,]\s*/)[0]).slice(0,60);if(r.name===r.name.toUpperCase())r.name=r.name.toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase()});var rl=info[1]||"";r.role=(rl&&rl.length<70&&!/@|\d{5}/.test(rl)&&!CITY.test(rl)||rl&&rl.split(/\s*\|\s*/).length>1&&!/@/.test(rl))?cap(rl.length<=120?rl:rl.split(/\s*\|\s*/)[0]):"";if(r.role&&CITY.test(r.role)&&r.role.length<20)r.role="";
  r.summary=cap(unwrap(buf.summary.map(cleanB)).join(" "));
- r.skills=unwrap(buf.skills).map(function(l){return cleanB(l).replace(/^[A-Za-z &/]{2,30}(?::|\s[-–]\s)\s*/,"")}).join(", ").replace(/\(([^)]*)\)/g,function(m,x){return "("+x.replace(/,/g,"/")+")"}).split(/\s*[,;|•·]\s*/).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i}).join(", ");
+ var SG=[],sg=null;unwrap(buf.skills).forEach(function(l){if(l.charAt(0)==="\u0001"){var t=l.slice(1);sg={label:t===t.toUpperCase()?t.toLowerCase().replace(/(^|[\s|&\/(-])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/\b(And|Of|For|In)\b/g,function(w){return w.toLowerCase()}):t,l:[]};SG.push(sg);return}if(!sg){sg={label:"",l:[]};SG.push(sg)}sg.l.push(l)});
+ SG=SG.map(function(g){return {label:g.label.replace(/[:,]/g," ").replace(/\s+/g," ").trim(),items:g.l.map(function(l){return cleanB(l).replace(/^[A-Za-z &/]{2,30}(?::|\s[-–]\s)\s*/,"")}).join(", ").replace(/\(([^)]*)\)/g,function(m,x){return "("+x.replace(/,/g,"/")+")"}).split(/\s*[,;|•·]\s*/).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i})}}).filter(function(g){return g.items.length});
+ r.skills=SG.length>1?SG.map(function(g){return (g.label?g.label+": ":"")+g.items.join(", ")}).join("\n"):SG.length?SG[0].items.join(", "):"";
  function dateOf(l){var m=l.match(DATE);if(!m)return null;return {raw:m[0],start:cap(m[1]),end:m[2]?cap(m[2]).replace(/^(current|now|till date|date)$/i,"Present").replace(/^present$/i,"Present"):""}}
  function strip(l,d){return cap(l.replace(d?d.raw:"","").replace(/[\(\)]/g," ").replace(/\s*[|,–—-]\s*$/,"").replace(/^\s*[|,–—-]\s*/,""))}
  // experience: header line(s) then bullets
@@ -778,7 +785,7 @@ function parse(text){var r=blank(),L=text.split(/\r?\n/).map(function(x){return 
  function hd(l){var d=dateOf(l);return d&&(d.end||/[a-z]/i.test(d.start))&&l.length<150&&!/^[a-z]/.test(l)?d:null}
  function cont(p,l){return /^[a-z0-9(,;&%]/.test(l)||/[-,&(\/]$/.test(p)||(p.length>=MAXL*.8&&!/[.:;!?)]$/.test(p))}
  function newE(l,d){var t=strip(l,d),ps=t.split(/\s*\|\s*/).filter(Boolean),loc="",m;
-  if(ps.length>1){ps=ps.filter(function(x){var c=x.match(CITY);if(c&&x.replace(c[0],"").replace(/[,\s]*(india|usa|uk)?\s*$/i,"").trim().length<3){loc=loc||c[1];return false}return !/^(india|remote|onsite|hybrid)$/i.test(x)});e={role:ps[0]||"",org:ps[1]||"",start:d?d.start:"",end:d?d.end:"",loc:loc,_l:[]}}
+  if(ps.length>1){ps=ps.filter(function(x){var c=x.match(CITY);if(c&&x.replace(c[0],"").replace(/[,\s]*(india|usa|uk)?\s*$/i,"").trim().length<3){loc=loc||x.trim();return false}return !/^(india|remote|onsite|hybrid)$/i.test(x)});e={role:ps[0]||"",org:ps[1]||"",start:d?d.start:"",end:d?d.end:"",loc:loc,_l:[]}}
   else{m=t.match(/^(.+?)(?:\s*,\s*|\s+at\s+|\s+@\s+|\s+[–—-]\s+)(.+)$/i);e={role:m?cap(m[1]):t,org:m?cap(m[2]):"",start:d?d.start:"",end:d?d.end:"",loc:"",_l:[]}}
   var c=(e.org||"").match(CITY);if(c&&!e.loc){e.loc=c[1];e.org=cap(e.org.replace(c[0],"").replace(/[,|–—-]\s*(india)?\s*$/i,""))}ex.push(e)}
  XL.forEach(function(l,i){if(/^(client|responsibilities|roles? (?:and|&) responsibilities|environment|tech(?:nologies)?(?: used)?|tools(?: used)?|team size|project)\s*:/i.test(cleanB(l))&&(!e||!e._b||/:\s*$/.test(l))){if(/^(environment|tech|tools)/i.test(cleanB(l)))buf.skills.push(cleanB(l));return}
@@ -811,13 +818,13 @@ function parse(text){var r=blank(),L=text.split(/\r?\n/).map(function(x){return 
   if(fresh){q={degree:"",school:"",start:"",end:"",detail:""};ed.push(q)}
   if(dg)q.degree=dg;if(sc)q.school=q.school||sc;var plc=rest.filter(function(x){return !DET.test(x)&&!/\d/.test(x)&&(CITY.test(x)||/,\s*(india|usa|uk|uae|singapore|germany|canada|australia)$/i.test(x)||/^(india|odisha|orissa|karnataka|kerala|tamil nadu|andhra pradesh|telangana|maharashtra|gujarat|rajasthan|punjab|haryana|bihar|jharkhand|west bengal|assam|madhya pradesh|uttar pradesh|uttarakhand|goa|delhi)$/i.test(x))});rest=rest.filter(function(x){return plc.indexOf(x)<0});
   if(rest.length){if(!q.school&&!dg)q.school=rest.shift();if(rest.length)q.detail=(q.detail?q.detail+"\n":"")+cap(rest.join(" | "))}if(plc.length&&q.school)q.school+=" | "+plc.join(", ");
-  if(d&&!q.end){q.start=d.end?d.start:"";q.end=d.end||d.start}});
+  if(d&&!q.end){q.start=d.end?d.start:"";q.end=(d.end||d.start)+(/\bexpected\b/i.test(c)?" (Expected)":"")}});
  ed=ed.filter(function(x){return x.degree||x.school});
- r.education=ed.map(function(x){return {id:uid(),degree:x.degree,school:x.school,start:x.start.replace(/^\D+\s*/,""),end:x.end.replace(/^(?!Present)\D+\s*/,""),detail:x.detail}});
+ r.education=ed.map(function(x){return {id:uid(),degree:x.degree,school:x.school,start:x.start,end:x.end,detail:x.detail}});
  var CL=unwrap(buf.certs),cb=CL.some(function(x){return BUL.test(x)}),cs=[],cc=null;
- CL.forEach(function(l){var c=cleanB(l),y=c.match(/\b((?:19|20)\d\d)\b/),ps=c.replace(y?y[0]:"","").split(/\s*\|\s*/).map(function(x){return x.replace(/\(\s*\)/g,"").trim()}).filter(function(x){var k=x.match(CITY);return x&&!/^[A-Za-z ]+,\s*[A-Za-z ]+$/.test(x)&&!(k&&x.length-k[0].length<10)});
-  if(cc&&cb&&!BUL.test(l)){if(!cc.issuer&&ps[0]&&ps[0].length<80)cc.issuer=ps.join(", ");else cc.name=cap(cc.name+" "+ps.join(" | "));if(y&&!cc.year)cc.year=y[1];return}
-  cc={id:uid(),name:cap((ps[0]||"").replace(/[|,–—-]\s*$/,"")),issuer:cap(ps.slice(1).join(", ")),year:y?y[1]:""};cs.push(cc)});
+ CL.forEach(function(l){var c=cleanB(l),y=c.match(new RegExp("((?:"+MON+"\\s*)?(?:19|20)\\d\\d)\\b","i")),ps=c.replace(y?y[0]:"","").split(/\s*\|\s*/).map(function(x){return x.replace(/\(\s*\)/g,"").trim()}).filter(Boolean);
+  if(cc&&cb&&!BUL.test(l)){if(!cc.issuer&&ps[0]&&ps[0].length<80)cc.issuer=ps.join(" | ");else cc.name=cap(cc.name+" "+ps.join(" | "));if(y&&!cc.year)cc.year=y[1];return}
+  cc={id:uid(),name:cap((ps[0]||"").replace(/[|,–—-]\s*$/,"")),issuer:cap(ps.slice(1).join(" | ")),year:y?y[1]:""};cs.push(cc)});
  r.certs=cs.filter(function(c){return c.name});
  r.title=(r.name?r.name.split(" ")[0]+"'s resume":"Imported resume");return r}
 var drop=$("drop"),fileIn=$("file");drop.onclick=function(){fileIn.click()};drop.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fileIn.click()}};
