@@ -25,7 +25,7 @@
     ["LangChain", ["langchain"], "rag"], ["LangGraph", ["langgraph"], "ag"], ["LlamaIndex", ["llamaindex", "llama index", "llama-index"], "rag"],
     ["CrewAI", ["crewai", "crew ai"], "ag"], ["AutoGen", ["autogen"], "ag"], ["Semantic Kernel", ["semantic kernel"], "ag"],
     ["Hugging Face", ["hugging face", "huggingface", "hf transformers"], "llm"], ["Transformers", ["transformers", "transformer models", "transformer architecture"], "dl"],
-    ["Fine-tuning", ["fine-tuning", "fine tuning", "finetuning", "fine-tune", "fine tune", "finetune", "sft"], "llm"],
+    ["Fine-tuning", ["fine-tuning", "fine tuning", "finetuning", "fine-tune", "fine tune", "finetune", "fine-tuned", "fine tuned", "finetuned", "sft"], "llm"],
     ["LoRA", ["lora", "qlora", "peft"], "llm"], ["RLHF", ["rlhf", "dpo", "preference tuning"], "llm"],
     ["Embeddings", ["embeddings", "embedding", "embedding models", "vector embeddings"], "rag"],
     ["Vector database", ["vector database", "vector databases", "vector db", "vector dbs", "vector store", "vector stores", "vector search"], "rag"],
@@ -85,7 +85,12 @@
     if (/s$/.test(k.key) && k.key.length > 4) v.push(k.key.slice(0, -1)); else v.push(k.key + "s");
     return v;
   }
-  function inResume(k, text) { return variantsOf(k).some(function (v) { return v.length > 1 && has(v, text); }); }
+  // a named product proves the category it belongs to (Pinecone on the resume covers "vector databases" in the post)
+  var IMPLIED = { "Vector database": ["pinecone", "weaviate", "chroma", "chromadb", "faiss", "milvus", "qdrant", "pgvector"] };
+  function inResume(k, text) {
+    var v = variantsOf(k).concat(k.dict != null && IMPLIED[DICT[k.dict][0]] || []);
+    return v.some(function (x) { return x.length > 1 && has(x, text); });
+  }
 
   /* ---------- job description ---------- */
   function readJD(jd) {
@@ -140,7 +145,7 @@
   /* ---------- resume ---------- */
   var BUL = /^\s*(?:[-–•*·▪►➤○●◦■□✓✔]|\d+[.)])\s*/;
   function readResume(text) {
-    var pr = E.parseResumeText(text), r = pr.resume;
+    var pr = String(text || "").trim() ? E.parseResumeText(text) : null, r = pr && pr.resume || { sections: [], metadata: { wordCount: 0 } };
     var types = {}, last = null;
     // the parser can mistake a job-title line after a blank line for a new heading: keep it in the section above
     r.sections.forEach(function (s) {
@@ -201,6 +206,9 @@
     var kwScore = wTot ? Math.round(100 * wHit / wTot) : 0;
     var req = J.list.filter(function (k) { return k.req; }), reqHit = req.filter(function (k) { return matched.indexOf(k) >= 0; });
     var reqScore = req.length ? Math.round(100 * reqHit.length / req.length) : kwScore;
+    // keyword stuffing: a job keyword repeated far more often than real bullets ever need does not count extra, it costs
+    var stuffed = matched.filter(function (k) { return variantsOf(k).reduce(function (a, v) { return a + (v.length > 1 ? countIn(v, resumeText) : 0); }, 0) >= 12; });
+    if (stuffed.length) { kwScore = Math.round(kwScore * 0.7); reqScore = Math.round(reqScore * 0.7); }
 
     var layout = layoutHints(resumeText, R.lines); pdf = pdf && pdf.text === resumeText ? pdf : null;
     var cols = (pdf && pdf.cols) || layout.indexOf("cols") >= 0, tables = (pdf && pdf.tables) || layout.indexOf("table") >= 0;
@@ -247,6 +255,7 @@
     if (layout.indexOf("frag") >= 0) warn.push("Many very short lines: the layout may be splitting sentences apart when parsed. Check that the text reads in order when you copy it out of the PDF.");
     secMiss.forEach(function (s) { warn.push("No \"" + s + "\" section heading found. Use the standard name so the ATS files your content in the right place."); });
     if (pdf && pdf.pages > 2) warn.push("The PDF has " + pdf.pages + " pages. Keep it to 1 page (under 5 years) or 2 pages.");
+    if (stuffed.length) warn.push("Keyword stuffing: " + stuffed.slice(0, 4).map(function (k) { return k.label; }).join(", ") + " repeated 12 or more times. ATS tools and recruiters mark this down. Mention each skill in Skills and in the bullets where you used it.");
     if (w < 250) warn.push("Very short resume (" + w + " words). The ATS has little to match against.");
     if (w > 1300) warn.push("Long resume (" + w + " words). Trim older roles to one or two lines.");
     if (!c.email) warn.push("No email address found near the top.");
