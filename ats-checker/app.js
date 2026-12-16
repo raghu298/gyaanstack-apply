@@ -342,7 +342,7 @@
     var bySub = {};
     res.missing.forEach(function (k) { var sk = k.dict != null ? DICT[k.dict][2] : null; if (!sk || !S[sk]) return; (bySub[sk] = bySub[sk] || []).push(k.label); });
     var keys = Object.keys(bySub);
-    $("learnList").innerHTML = keys.length ? keys.map(function (sk) { var sub = S[sk]; return '<div class="lr"><a href="https://gyaanstack.com/' + sub[0] + '/" data-learn>' + esc(sub[1]) + '</a>' + (sub[2] ? '<i>Free subject</i>' : "") + '<span>for ' + esc(bySub[sk].join(", ")) + '</span></div>'; }).join("")
+    $("learnList").innerHTML = keys.length ? keys.map(function (sk) { var sub = S[sk]; return '<div class="lr"><a href="https://gyaanstack.com/' + sub[0] + '/" data-learn>' + esc(sub[1]) + '</a>' + '<span>for ' + esc(bySub[sk].join(", ")) + '</span></div>'; }).join("")
       : '<p class="hint" style="margin:0">' + (res.hasJD ? "No GenAI or ML skill gaps found in this job post. Keep sharpening with the library and interview practice." : "Paste a job description to see which skills to learn.") + '</p>';
     document.querySelectorAll("#learn a, #ctaLearnTop").forEach(function (a) { a.onclick = function () { gc("ats-learn"); }; });
     // hand-off to the builder
