@@ -226,7 +226,7 @@
     var platAvg = plat.length ? Math.round(plat.reduce(function (a, b) { return a + b.overallScore; }, 0) / plat.length) : null;
     var platPass = plat.filter(function (x) { return x.passesFilter; }).length;
     var parts = [
-      { id: "kw", n: "Keyword match", d: "Job-post terms in your resume", s: kwScore, w: 30, jd: 1, why: hasJD ? matched.length + " of " + J.list.length + " keywords found" : "" },
+      { id: "kw", n: "Keyword match", d: "Job-post terms in your resume", s: kwScore, w: 30, jd: 1, why: hasJD ? kwLine({ matched: matched, missing: missing }) : "" },
       { id: "req", n: "Required skills", d: "Must-have skills covered", s: reqScore, w: 20, jd: 1, why: hasJD ? reqHit.length + " of " + req.length + " required skills found" : "" },
       { id: "fmt", n: "Sections and format", d: "Standard headings, readable layout", s: fmtScore, w: 15, why: (secMiss.length ? "Missing: " + secMiss.join(", ") + ". " : "Experience, Education and Skills found. ") + (fmt.issues.length ? fmt.issues.length + " format issue" + (fmt.issues.length > 1 ? "s" : "") : "No layout problems found") },
       { id: "bul", n: "Bullet quality", d: "Action verbs and numbers", s: ex.score, w: 12, why: nb ? ex.actionVerbCount + " of " + nb + " bullets start with an action verb, " + ex.quantifiedBullets + " show a number" : "No bullet points found" },
@@ -278,5 +278,11 @@
     return { total: total, plat: plat, parts: use, matched: matched, missing: missing, warn: warn, fixes: fixes.slice(0, 6), hasJD: hasJD };
   }
 
-  window.GSATSCORE = { check: check, DICT: DICT, S: S, esc: esc, inResume: inResume };
+  /* one keyword count for both tools: every job keyword, and how many of the required ones (the rest are nice to have) */
+  function kwCount(res) {
+    var all = res.matched.concat(res.missing), isReq = function (k) { return k.req && !k.other; };
+    return { hit: res.matched.length, n: all.length, reqHit: res.matched.filter(isReq).length, req: all.filter(isReq).length };
+  }
+  function kwLine(res) { var c = kwCount(res); return c.hit + " of " + c.n + " job keywords found" + (c.req ? " (required " + c.reqHit + " of " + c.req + ", nice to have " + (c.hit - c.reqHit) + " of " + (c.n - c.req) + ")" : ""); }
+  window.GSATSCORE = { check: check, DICT: DICT, S: S, esc: esc, inResume: inResume, kwCount: kwCount, kwLine: kwLine };
 })();

@@ -75,7 +75,7 @@
       : '<p class="hint" style="margin:0">' + (res.hasJD ? "No GenAI or ML skill gaps found in this job post. Keep sharpening with the library and interview practice." : "Paste a job description to see which skills to learn.") + '</p>';
     document.querySelectorAll("#learn a, #ctaLearnTop").forEach(function (a) { a.onclick = function () { gc("ats-learn"); }; });
     // hand-off to the builder
-    try { var fb = FROMB && $("resume").value === FROMB.resume ? FROMB.rid : null; sessionStorage.setItem("gsa_ats_hint", JSON.stringify({ missing: res.missing.slice(0, 20).map(function (k) { return k.label; }), jd: $("jd").value.slice(0, 20000), score: s, rid: fb, t: Date.now() })); $("ctaFix").href = fb ? "/resume-builder/#build" : "/resume-builder/"; } catch (e) {}
+    try { var fb = FROMB && $("resume").value === FROMB.resume ? FROMB.rid : null; sessionStorage.setItem("gsa_ats_hint", JSON.stringify({ missing: res.missing.slice(0, 20).map(function (k) { return k.label; }), jd: $("jd").value.slice(0, 20000), score: s, rid: fb, resume: fb ? "" : $("resume").value.slice(0, 40000), t: Date.now() })); $("ctaFix").href = fb ? "/resume-builder/#build" : "/resume-builder/"; } catch (e) {}
     $("out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
 
