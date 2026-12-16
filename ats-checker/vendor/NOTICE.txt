@@ -1,0 +1,16 @@
+Third-party code in this folder
+
+engine.js bundles unmodified logic from:
+
+1. ats-screener — https://github.com/sunnypatell/ats-screener (commit 45eae23)
+   Copyright (c) 2026 Sunny Patel. MIT License: LICENSE-ats-screener.txt
+   Modules: src/lib/engine/nlp/{tokenizer,synonyms,skills-taxonomy}, parser/{index,section-detector,contact-extractor,date-extractor},
+   job-parser/extractor, scorer/{engine,format-scorer,section-scorer,experience-scorer,education-scorer,keyword-matcher,profiles/*}
+
+2. Resume-Matcher — https://github.com/srbhr/Resume-Matcher (commit 0398de1)
+   Apache License 2.0: LICENSE-resume-matcher.txt
+   File: apps/frontend/lib/utils/keyword-matcher.ts
+   Changes: the type-only import of ResumeData was replaced with a local 'any' type; compiled from TypeScript to JavaScript.
+   The upstream project ships no NOTICE file.
+
+The PDF column/table heuristics in ../app.js are adapted from ats-screener src/lib/engine/parser/pdf-parser.ts (MIT, same copyright).

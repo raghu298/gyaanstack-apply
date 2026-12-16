@@ -343,6 +343,7 @@ body.building .top nav{display:none}body.building .bar-in{max-width:1500px}
  #printOut .t-sidebar{min-height:284mm}
  #printOut .r-row,#printOut .r-org,#printOut li,#printOut .r-head{break-inside:avoid}#printOut h5,#printOut .r-sgl,#printOut .r-sub{break-after:avoid}#printOut .r-item>.r-row:first-child{break-after:avoid}#printOut .r-org+ul,#printOut .r-org+.r-sub,#printOut .r-org+div{break-before:avoid}
 }
+.ats-hint{background:var(--accent-t);border-bottom:1px solid var(--line)}.ats-hint-in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}.ats-hint p{margin:0;font-size:14.5px;color:var(--ink)}.ats-hint-b{display:flex;gap:8px}
 </style>
 </head>
 <body>
@@ -352,6 +353,7 @@ body.building .top nav{display:none}body.building .bar-in{max-width:1500px}
  <nav aria-label="Builder"><a href="#templates" data-home>Templates</a><a href="#examples" data-home>Examples</a><a href="#anatomy" data-home>Resume guide</a><a href="#how" data-home>How it works</a></nav>
  <div class="top-r"><button class="btn sm line" type="button" id="myResumes">My resumes</button><button class="btn sm grad" type="button" data-start="scratch">Start building</button></div>
 </div></header>
+<div class="ats-hint" id="atsHint" hidden role="region" aria-label="ATS checker results"><div class="wrap ats-hint-in"><p><b>From the ATS checker:</b> <span id="atsHintTxt"></span></p><div class="ats-hint-b"><button class="btn sm grad" type="button" id="atsHintGo">Tailor to this job</button><button class="btn sm line" type="button" id="atsHintX" aria-label="Dismiss the ATS checker hint">Dismiss</button></div></div></div>
 
 <main id="home">
  <div class="wrap">
@@ -361,6 +363,7 @@ body.building .top nav{display:none}body.building .bar-in{max-width:1500px}
     <h1>Build a resume for <em>every job you apply to</em></h1>
     <p class="lead">Start from scratch, import the resume you have, or tailor it to a job post. A live ATS check (the software companies use to filter resumes) tells you what to fix before a recruiter sees it.</p>
     <div class="ctas"><button class="btn grad" type="button" data-start="scratch">Start building →</button><a class="btn line" href="#templates">See templates</a></div>
+    <p class="pricenote" style="margin-top:10px"><a href="/ats-checker/">Check your resume against a job</a>: free ATS score, missing keywords and fixes.</p>
     <p class="pricenote">Build and check free. PDF download <b>₹99</b> one-time, or free for GyaanStack members. <span id="contHome"></span></p>
     <div class="paths">
      <button class="path" type="button" data-start="scratch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><b>Build from scratch</b><span>Pick a template and fill each section with guidance.</span><em>Start an empty draft →</em></button>
@@ -422,7 +425,7 @@ body.building .top nav{display:none}body.building .bar-in{max-width:1500px}
   <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>GyaanStack <em>Apply</em></span></a><p>Build, check and tailor your resume in the browser. Nothing is uploaded.</p><div class="ftb"><button class="btn sm" type="button" data-start="scratch">Start building</button><a class="btn sm line" href="/#install">Get the Apply app</a></div></div>
   <div><h6>Builder</h6><a href="#templates">Templates</a><a href="#examples">Examples by role</a><a href="#anatomy">Resume guide</a><a href="#how">How it works</a></div>
   <div><h6>GyaanStack</h6><a href="https://gyaanstack.com/">Library</a><a href="https://blog.gyaanstack.com/">Articles</a><a href="https://videos.gyaanstack.com/">Videos</a><a href="/">Apply app</a></div>
-  <div><h6>Free tools</h6><a href="https://blog.gyaanstack.com/linkedin-profile-check/">LinkedIn profile check</a><a href="https://blog.gyaanstack.com/skills-test/">GenAI skills test</a><a href="https://blog.gyaanstack.com/tools/">All free tools</a><a href="/privacy.html">Privacy</a></div>
+  <div><h6>Free tools</h6><a href="/ats-checker/">ATS resume checker</a><a href="https://blog.gyaanstack.com/linkedin-profile-check/">LinkedIn profile check</a><a href="https://blog.gyaanstack.com/skills-test/">GenAI skills test</a><a href="https://blog.gyaanstack.com/tools/">All free tools</a><a href="/privacy.html">Privacy</a></div>
  </div><div class="wrap ftl"><span>© 2026 GyaanStack</span><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></div></footer>
 </main>
 
@@ -905,6 +908,15 @@ function paintEx(){$("exGrid").innerHTML=EXAMPLES.filter(function(e){return e[2]
  $("exUse").onclick=function(){openBuilder(exampleResume(EXK),"personal",true);toast("Example loaded. Add your details, then edit each section marked Example.")}}
 document.querySelectorAll("[data-exg]").forEach(function(b){b.onclick=function(){EXG=b.dataset.exg;document.querySelectorAll("[data-exg]").forEach(function(x){x.classList.toggle("on",x===b)});EXK=EXAMPLES.find(function(e){return e[2]===EXG})[0];paintEx()}});
 window.addEventListener("load",function(){setTimeout(paintEx,150)});window.addEventListener("resize",function(){if(!document.body.classList.contains("building"))paintEx()});
+/* ---------- hint from the ATS checker ---------- */
+(function(){var H=null;try{H=JSON.parse(sessionStorage.getItem("gsa_ats_hint")||"null")}catch(e){}
+ if(!H||!H.t||Date.now()-H.t>6*3600e3||!(H.missing&&H.missing.length)&&!H.jd)return;
+ $("atsHintTxt").textContent=(H.missing&&H.missing.length?"this job asks for "+H.missing.slice(0,10).join(", ")+(H.missing.length>10?" and more":"")+". Add the ones you have to Skills and to a bullet that shows where you used them.":"your job post is ready to tailor against.");
+ $("atsHint").hidden=false;
+ $("atsHintX").onclick=function(){$("atsHint").hidden=true;try{sessionStorage.removeItem("gsa_ats_hint")}catch(e){}};
+ $("atsHintGo").onclick=function(){$("atsHint").hidden=true;var r=lastR()||blank();if(H.jd&&!(r.jd||"").trim())r.jd=H.jd;openBuilder(r,"jd");toast(H.jd?"Job post added. The ATS panel shows which keywords are covered.":"Paste the job post to see the keyword match.")};
+ if(!H.jd)$("atsHintGo").textContent="Open the builder";
+})();
 /* ---------- boot ---------- */
 setTimeout(paintCont,0);
 var QC=(location.search.match(/[?&]code=([A-Za-z0-9-]{4,30})/)||[])[1];
