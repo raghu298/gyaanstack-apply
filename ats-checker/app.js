@@ -24,11 +24,13 @@
           var a = ops.argsArray[i]; if (a && a[1] > 50 && a[2] > 50) images = true; else if (a && typeof a[0] === "string") { try { var o = page.objs.get(a[0]); if (o && o.width > 50 && o.height > 50) images = true; } catch (e) { images = true; } }
         }
       } catch (e) {}
-      tc.items.forEach(function (it) { if (it.str && it.str.trim()) items.push({ t: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: it.height || Math.abs(it.transform[3]) || 10, p: p }); });
+      var sp = false; tc.items.forEach(function (it) { if (it.str && it.str.trim()) { items.push({ t: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: it.height || Math.abs(it.transform[3]) || 10, p: p, sp: sp }); sp = false; } else if (it.str) sp = true; });
     }
     items.sort(function (a, b) { return a.p - b.p || (Math.abs(a.y - b.y) > 3 ? b.y - a.y : a.x - b.x); });
     var lines = [], cur = [];
-    function flush() { if (!cur.length) return; cur.sort(function (a, b) { return a.x - b.x; }); var s = cur[0].t; for (var j = 1; j < cur.length; j++) { var g = cur[j].x - (cur[j - 1].x + cur[j - 1].w); s += (g > cur[j].h * 3 ? "    " : g > cur[j].h * 0.2 ? " " : "") + cur[j].t; } lines.push(s.replace(/\s+$/, "")); cur = []; }
+    function flush() { if (!cur.length) return; cur.sort(function (a, b) { return a.x - b.x; }); var s = cur[0].t; for (var j = 1; j < cur.length; j++) { var g = cur[j].x - (cur[j - 1].x + cur[j - 1].w); s += (g > cur[j].h * 3 ? "    " : (g > cur[j].h * 0.2 || cur[j].sp) && !/ $/.test(s) ? " " : "") + cur[j].t; } lines.push(unspace(s.replace(/\s+$/, ""))); cur = []; }
+    // letter-spaced headings ("S U M M A R Y") come out of PDFs as single letters: join them back into words
+    function unspace(l) { var t = l.trim().split(/\s+/); if (t.length < 4 || !/^[A-Z&\s]+$/.test(l.trim()) || t.filter(function (x) { return x.length === 1; }).length / t.length < 0.6) return l; return t.join("").replace(/^(WORK|PROFESSIONAL|TECHNICAL|KEY|CORE|ACADEMIC|PERSONAL)(?=[A-Z]{4})/, "$1 ").replace(/(?=(EXPERIENCE|SKILLS|PROJECTS|SUMMARY|HIGHLIGHTS|ACHIEVEMENTS|CERTIFICATIONS)$)(?!^)/, " ").replace(/^([A-Z]+)  /, "$1 ").trim(); }
     items.forEach(function (it) { var prev = cur[cur.length - 1]; if (prev && (prev.p !== it.p || Math.abs(prev.y - it.y) > 3)) { if (prev.p === it.p && prev.y - it.y > prev.h * 1.9) { flush(); lines.push(""); } else flush(); } cur.push(it); });
     flush();
     // columns: distinct x clusters far apart, each holding a real share of the text
