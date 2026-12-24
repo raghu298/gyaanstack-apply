@@ -188,6 +188,40 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;col
 .price{display:flex;align-items:baseline;gap:8px;margin:8px 0 14px}.price b{font-size:34px;color:var(--ink)}.price span{color:var(--muted)}
 .tabs2{display:flex;gap:6px;margin:6px 0 12px}.tabs2 button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:9px;font-weight:700;cursor:pointer;color:var(--text)}.tabs2 button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-t)}
 .msg{font-size:14px;margin:8px 0 0;min-height:20px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--good)}
+/* download modal v2 (24 Dec 2026): two equal cards, gyaanstack.com session check, trial return state */
+.dlbox{max-width:760px;position:relative;padding:26px 28px}.dlbox.tybox{max-width:560px}
+.dlbox h3{font-weight:800;letter-spacing:-.01em;padding-right:36px}
+.dlx{position:absolute;top:14px;right:14px;width:38px;height:38px;border:0;border-radius:10px;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer}.dlx:hover{background:var(--card2);color:var(--ink)}
+.dls{display:none}.dls.on{display:block}
+.dlopts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dlopt{border:1.5px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;background:#fff}
+.dlopt.m{border-color:#0b7a6b;background:linear-gradient(180deg,#f3faf8,#fff 42%)}
+.dlopt h4{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+.dlprice{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:8px 0 0;line-height:1.2}.dlprice small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+.dlsm{font-size:13.5px!important;color:var(--muted);margin:6px 0 12px!important}
+.dlopt .grow{flex:1}
+.btn.w{width:100%}
+.btn.teal{background:#0b7a6b;color:#fff;box-shadow:0 10px 22px -14px rgba(11,122,107,.9)}.btn.teal:hover{background:#08665a}
+.dlalt{font-size:13.5px!important;color:var(--muted);margin:10px 0 0!important}.dlalt a,.dlfoot a,.dlbox .tyl a{color:#0b7a6b;font-weight:600}
+.dlor{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:14px 0 8px}.dlor:before,.dlor:after{content:"";flex:1;height:1px;background:var(--line)}
+.dlrow{display:flex;gap:8px}.dlrow input{flex:1;min-width:0;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink)}.dlrow input:focus{outline:2px solid var(--gold);border-color:transparent}
+.dltick{list-style:none;padding:0;margin:12px 0}.dltick li{position:relative;padding-left:26px;margin:7px 0;font-size:14.5px;color:var(--text);line-height:1.45}
+.dltick li:before{content:"";position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:#e7f4f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%230B7A6B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px no-repeat}
+.dlinfo{border-radius:12px;padding:12px 14px;font-size:14.5px;background:#eff6ff;color:#1e3a8a;line-height:1.5}.dlinfo b{color:inherit}
+.dlinfo.warn{background:#fff7e6;color:#7a4b00}
+.dlbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dlwho{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px;margin:4px 0 14px}.dlwho b{color:var(--ink)}.dlwho .dlsm{margin:2px 0 0!important}
+.dlav{flex:none;width:40px;height:40px;border-radius:50%;background:#e7f4f1;color:#0b7a6b;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dlfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;font-size:13.5px;color:var(--muted)}
+#dlMsg:empty{display:none}
+.tysteps{list-style:none;padding:0;margin:14px 0 0;counter-reset:s}
+.tysteps li{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.tysteps li:before{counter-increment:s;content:counter(s);width:26px;height:26px;border-radius:50%;background:#e7f4f1;color:#0b7a6b;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.tysteps small{display:block;color:var(--muted);font-size:13.5px}
+.tymem{margin-top:16px;border:1.5px solid #0b7a6b;border-radius:16px;padding:16px 18px;background:#f3faf8}.tymem b{display:block;margin-bottom:4px;color:var(--ink)}.tymem span{font-size:13.5px;color:var(--muted)}
+.tyl{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+@media(max-width:700px){.dlopts{grid-template-columns:1fr}.dlbox{padding:20px 18px}.tysteps li{grid-template-columns:30px 1fr}.tysteps li .btn{grid-column:2;justify-self:start}.dlbtns .btn{flex:1 1 100%}}
+
 .drop{border:2px dashed var(--line);border-radius:16px;padding:26px;text-align:center;background:var(--bg);cursor:pointer}.drop.on{border-color:var(--accent);background:var(--accent-t)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:120;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
 .ws>*{min-width:0}body.building .top-r [data-start]{display:none}.brand span{white-space:nowrap}
@@ -463,22 +497,49 @@ body.building .top nav{display:none}body.building .bar-in{max-width:1500px}
  <p class="msg" id="impMsg"></p>
  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sm line" type="button" data-close>Cancel</button><button class="btn sm grad" type="button" id="impGo">Import</button></div></div></div>
 
-<div class="modal" id="mDl"><div class="modal-box" role="dialog" aria-modal="true" aria-label="Download your resume"><h3>Download your resume</h3><p>A4 PDF with selectable text, in the template you picked.</p><div id="dlReady"></div>
- <div class="tabs2"><button type="button" class="on" data-dl="pay">Buy a code (₹99)</button><button type="button" data-dl="member">I'm a member</button></div>
- <div id="dlPay"><div class="price"><b>₹99</b><span>one-time · unlocks PDF downloads in this browser for 24 hours</span></div>
-  <div class="payopts">
-   <a class="popt" id="payLink" href="https://topmate.io/gyaanstack/2461016" target="_blank" rel="noopener"><b>Topmate</b><span>UPI or card · code shown right after payment</span><em>Fastest</em></a>
-   <a class="popt" href="https://buymeacoffee.com/aigyaanstack" target="_blank" rel="noopener"><b>Buy Me a Coffee</b><span>Pay ₹99, then WhatsApp us the receipt for your code</span></a>
-   <a class="popt" href="https://wa.me/918105103187?text=Hi%2C%20I%20want%20to%20pay%20%E2%82%B999%20for%20the%20GyaanStack%20resume%20download%20code" target="_blank" rel="noopener"><b>WhatsApp</b><span>Message us, pay by UPI, get the code in chat</span></a>
+<div class="modal" id="mDl"><div class="modal-box dlbox" role="dialog" aria-modal="true" aria-labelledby="dlH"><button class="dlx" type="button" data-close aria-label="Close">&times;</button>
+ <h3 id="dlH">Download your resume</h3><p>A4 PDF with selectable text, in the template you picked.</p><div id="dlReady"></div>
+ <div class="dls on" data-s="out">
+  <div class="dlopts">
+   <div class="dlopt">
+    <h4>Just this download</h4>
+    <div class="dlprice">&#8377;99 <small>one-time</small></div>
+    <p class="dlsm">Download your resumes as often as you need in this browser for 24 hours.</p>
+    <span class="grow"></span>
+    <a class="btn line w" id="payLink" href="https://topmate.io/gyaanstack/2461016" target="_blank" rel="noopener" data-ev="apply-rb-dl-pay-topmate">Pay &#8377;99 on Topmate</a>
+    <p class="dlalt">Other ways to pay: <a href="https://buymeacoffee.com/aigyaanstack" target="_blank" rel="noopener" data-ev="apply-rb-dl-pay-bmc">Buy Me a Coffee</a> &middot; <a href="https://wa.me/918105103187?text=Hi%2C%20I%20want%20to%20pay%20%E2%82%B999%20for%20the%20GyaanStack%20resume%20download%20code" target="_blank" rel="noopener" data-ev="apply-rb-dl-pay-wa">WhatsApp us</a></p>
+    <div class="dlor">Have a code?</div>
+    <div class="dlrow"><input id="code" aria-label="Unlock code" placeholder="Unlock code" autocapitalize="characters"><button class="btn line sm" type="button" id="codeGo">Unlock</button></div>
+   </div>
+   <div class="dlopt m">
+    <h4>Free with GyaanStack membership</h4>
+    <div class="dlprice">&#8377;999 <small>/ $25 a year</small></div>
+    <ul class="dltick"><li>Unlimited resume downloads</li><li>The GenAI learning library: 43 subjects, 5,800+ hand-picked resources</li><li>Interview practice, topic checks and mock rounds</li><li>3,600+ expert videos and guided projects</li></ul>
+    <span class="grow"></span>
+    <a class="btn teal w" id="dlTrial" href="https://gyaanstack.com/_auth/trial.php?src=apply-rb" target="_blank" rel="noopener">Start 7-day free trial</a>
+    <p class="dlalt">The trial includes 3 resume downloads. It opens in a new tab, and your resume stays here.</p>
+   </div>
   </div>
-  <p style="margin:12px 0 6px;font-size:14px">Have your unlock code? Enter it here:</p>
-  <div class="row2"><div class="f" style="margin:0"><input id="code" aria-label="Unlock code" placeholder="Unlock code" autocapitalize="characters"></div><button class="btn" type="button" id="codeGo">Unlock</button></div></div>
- <div id="dlMember" hidden><p style="font-size:14px">Members of the GyaanStack library download free. Sign in with your gyaanstack.com username or email.</p>
+ </div>
+ <div class="dls" data-s="back">
+  <div class="dlinfo"><b>Started your free trial?</b> Once you are signed in on gyaanstack.com, come back here and press the button below. Your resume is still in this tab.</div>
+  <div class="dlbtns"><button class="btn teal" type="button" id="dlBackGo">I have signed in, download now</button><button class="btn line" type="button" data-dlgo="out">Back to options</button></div>
+  <p class="dlalt">Not working? Make sure you are signed in on gyaanstack.com in this same browser, or <a href="#" data-dlgo="pw">sign in here instead</a>.</p>
+ </div>
+ <div class="dls" data-s="acct"><div id="dlAcct"></div></div>
+ <div class="dls" data-s="pw">
+  <p class="dlsm" style="font-size:15px;color:var(--ink);margin:0 0 12px">Sign in with your gyaanstack.com username or email. Members download free.</p>
   <div class="f"><input id="mu" aria-label="Username or email" placeholder="Username or email" autocomplete="username"></div><div class="f"><input id="mp" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password"></div>
-  <button class="btn" type="button" id="memGo" style="width:100%">Sign in and download</button>
-  <p style="font-size:13px;margin:8px 0 0">Not a member? <a href="https://gyaanstack.com/_auth/trial.php" target="_blank" rel="noopener">Try GyaanStack free for 7 days</a>.</p></div>
- <p class="msg" id="dlMsg"></p>
- <div style="text-align:right"><button class="btn sm line" type="button" data-close>Close</button></div></div></div>
+  <button class="btn teal w" type="button" id="memGo">Sign in and download</button>
+  <p class="dlalt">Your password is checked by gyaanstack.com and is not stored on this page. <a href="https://gyaanstack.com/_auth/forgot.php" target="_blank" rel="noopener">Forgot password?</a></p>
+ </div>
+ <p class="msg" id="dlMsg" role="status" aria-live="polite"></p>
+ <div class="dlfoot"><span id="dlFootL"></span><button class="btn sm line" type="button" data-close>Close</button></div></div></div>
+
+<div class="modal" id="mTy"><div class="modal-box dlbox tybox" role="dialog" aria-modal="true" aria-labelledby="tyH"><button class="dlx" type="button" data-close data-ev="apply-rb-ty-close" aria-label="Close">&times;</button>
+ <h3 id="tyH">Your resume is saved</h3><p>Open the PDF once and check that the text can be selected. Keep this version in My resumes, named after the job.</p>
+ <div id="tyBody"></div>
+ <div class="dlfoot"><span></span><button class="btn sm line" type="button" data-close data-ev="apply-rb-ty-close">Done</button></div></div></div>
 
 <div class="modal" id="mList"><div class="modal-box" role="dialog" aria-modal="true" aria-label="My resumes"><h3>My resumes</h3><p>Saved in this browser. Keep one per job you apply to.</p><div id="listCopy"></div><div id="listBox"></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm grad" type="button" data-start="scratch">New resume</button><button class="btn sm line" type="button" id="backupBtn">Save a backup file</button><label class="btn sm line" style="margin:0">Restore backup<input type="file" id="restore" accept=".json" hidden></label></div>
@@ -927,17 +988,75 @@ $("restore").onchange=async function(){var inp=this;try{var arr=JSON.parse(await
 var UNL="gsa_rb_unlock";
 function unlocked(){try{var u=JSON.parse(store(UNL)||"null");return u&&u.exp>Date.now()}catch(e){return false}}
 function doPrint(){var seen=store("gsa_rb_ph");if(!seen){store("gsa_rb_ph","1");$("phMsg").classList.add("on");return}realPrint()}
-function realPrint(){var po=$("printOut");po.innerHTML=render(R);var pg=po.querySelector(".t-sidebar");if(pg){po.style.cssText="display:block;position:absolute;left:-9999px;top:0;width:210mm";pg.style.minHeight="0";var mm=po.offsetHeight/3.7795,H=mm<=284?284:284+Math.ceil((mm-284)/271)*271;po.style.cssText="";pg.style.minHeight=(H-2)+"mm"}po.querySelectorAll(".r-click").forEach(function(e){e.classList.remove("r-click")});var t=document.title;document.title=(R.name||"resume").replace(/[^\w ]+/g,"").trim().replace(/\s+/g,"_")+"_resume";window.print();setTimeout(function(){document.title=t},500)}
+function realPrint(){var po=$("printOut");po.innerHTML=render(R);var pg=po.querySelector(".t-sidebar");if(pg){po.style.cssText="display:block;position:absolute;left:-9999px;top:0;width:210mm";pg.style.minHeight="0";var mm=po.offsetHeight/3.7795,H=mm<=284?284:284+Math.ceil((mm-284)/271)*271;po.style.cssText="";pg.style.minHeight=(H-2)+"mm"}po.querySelectorAll(".r-click").forEach(function(e){e.classList.remove("r-click")});var t=document.title;document.title=(R.name||"resume").replace(/[^\w ]+/g,"").trim().replace(/\s+/g,"_")+"_resume";PRINTING=1;window.print();setTimeout(function(){document.title=t},500)}
 function readiness(){var a=ats(R),all=a.checks.filter(function(c){return !c.ok}).sort(function(x,y){return y.w-x.w}),bad=all.slice(0,5),N=all.length;return bad.length?'<div class="item" style="margin:0 0 12px"><b style="color:var(--ink);font-size:14px">Before you download: '+N+' thing'+(N>1?"s":"")+' to fix'+(N>5?' (top 5 shown)':'')+'</b><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px">'+bad.map(function(c){return "<li>"+esc(c.t)+"</li>"}).join("")+'</ul><p style="margin:6px 0 0;font-size:13px">You can still download now.</p></div>':'<div class="item" style="margin:0 0 12px;color:var(--good);font-weight:700;font-size:14px">✓ All checks passed. Ready to download.</div>'}
-$("dlBtn").onclick=function(){["stT","stE","stX"].forEach(function(k){$(k).classList.toggle("on",k==="stX")});if(!R.name.trim()){SEC="personal";paintForm();paintRail();toast("Add your name and details first");return}$("dlReady").innerHTML=readiness();if(unlocked()){doPrint();return}$("dlMsg").textContent="";$("mDl").classList.add("on")};
-document.querySelectorAll("[data-dl]").forEach(function(b){b.onclick=function(){$("dlMsg").textContent="";document.querySelectorAll("[data-dl]").forEach(function(x){x.classList.toggle("on",x===b)});$("dlPay").hidden=b.dataset.dl!=="pay";$("dlMember").hidden=b.dataset.dl!=="member"}});
-async function unlock(body){$("dlMsg").className="msg";$("dlMsg").textContent="Checking…";
+$("dlBtn").onclick=function(){["stT","stE","stX"].forEach(function(k){$(k).classList.toggle("on",k==="stX")});if(!R.name.trim()){SEC="personal";paintForm();paintRail();toast("Add your name and details first");return}$("dlReady").innerHTML=readiness();if(unlocked()){doPrint();return}dlOpen()};
+/* download modal v2: equal ₹99 and membership cards, gyaanstack.com session check (same site, so the
+   SameSite=Lax session cookie goes with a credentialed fetch), trial return state, password fallback */
+function gcv(ev){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:ev,title:ev,event:true})}catch(e){}}
+var DLS="out",SESS=null,TRIALTAB=0,LAST=null;
+var DLFOOT={out:'Already a member? <a href="#" data-dlgo="pw" data-ev="apply-rb-dl-signin">Sign in to download free</a>',pw:'Not a member? <a href="#" data-dlgo="out">See the options</a>',back:"",acct:""};
+function dlMsg(t,cls){$("dlMsg").className="msg"+(cls?" "+cls:"");$("dlMsg").textContent=t||""}
+function dlShow(s){DLS=s;document.querySelectorAll("#mDl .dls").forEach(function(e){e.classList.toggle("on",e.dataset.s===s)});$("dlFootL").innerHTML=DLFOOT[s]||"";dlMsg("")}
+function dlOpen(){dlShow("out");$("mDl").classList.add("on");gcv("apply-rb-dl-open");sessCheck(false)}
+async function sessPost(use){var r=await fetch(UNLOCK_API,{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(use?{session:1,use:1}:{session:1})});return r.json()}
+/* manual = the "I have signed in" button: download straight away when the account allows it */
+async function sessCheck(manual){var j=null;try{j=await sessPost(false)}catch(e){j=null}
+ if(!$("mDl").classList.contains("on"))return false;
+ if(j&&j.ok&&j.session){SESS=j;gcv("apply-rb-dl-session-"+(j.plan==="trial"?"trial":"member"));
+  if(DLS==="out"||DLS==="back"||manual){paintAcct();dlShow("acct");if(manual&&(j.plan!=="trial"||j.left>0))sessUse()}return true}
+ gcv("apply-rb-dl-session-none");
+ if(j&&j.session&&j.plan==="expired"){if(DLS==="out"||manual){dlShow("out");dlMsg(j.msg,"bad")}return false}
+ if(manual){dlShow("back");dlMsg("We cannot see a gyaanstack.com sign-in in this browser yet. Finish the sign-up in the other tab, then press the button again, or sign in here instead.","bad")}
+ return false}
+function paintAcct(){var j=SESS||{},h,av='<div class="dlav" aria-hidden="true">'+esc(j.who||"G")+"</div>";
+ if(j.plan==="trial"&&!(j.left>0)){h='<div class="dlinfo warn">You have used the '+(j.max||3)+' resume downloads in your trial. Become a member to keep downloading free, or pay &#8377;99 for this one.</div>'+
+  '<div class="dlbtns"><a class="btn teal" href="https://gyaanstack.com/upgrade" target="_blank" rel="noopener" data-ev="apply-rb-dl-trial-upgrade">Become a member</a><a class="btn line" href="https://topmate.io/gyaanstack/2461016" target="_blank" rel="noopener" data-ev="apply-rb-dl-pay-topmate">Pay &#8377;99 on Topmate</a></div>'+
+  '<p class="dlalt">Bought a code already? <a href="#" data-dlgo="out">Enter it here</a>.</p>'}
+ else if(j.plan==="trial"){h='<div class="dlwho">'+av+'<div><b>Signed in on gyaanstack.com, free trial</b><p class="dlsm">'+(j.ends?"Your trial ends on "+esc(j.ends)+". ":"")+"Resume downloads left in your trial: "+j.left+" of "+(j.max||3)+'.</p></div></div>'+
+  '<button class="btn teal w" type="button" id="dlUse">Download free with your trial</button><p class="dlalt">After the trial, downloads stay free when you become a member (&#8377;999 / $25 a year), or you can pay &#8377;99 for a single download.</p>'}
+ else{h='<div class="dlwho">'+av+'<div><b>Signed in on gyaanstack.com</b><p class="dlsm">'+(j.ends?"Your membership is active until "+esc(j.ends)+". ":"Your membership is active. ")+'Members download free.</p></div></div>'+
+  '<button class="btn teal w" type="button" id="dlUse">Download free</button><p class="dlalt">Not you? <a href="#" data-dlgo="pw">Use a different account</a></p>'}
+ $("dlAcct").innerHTML=h;var b=$("dlUse");if(b)b.onclick=sessUse}
+function unlockedOk(j,via){store(UNL,JSON.stringify({exp:Date.now()+(j.days||1)*86400000,via:via}));LAST={via:via,left:j.left,max:j.max,ends:j.ends};
+ gcv(via==="code"?"apply-rb-dl-code-ok":via==="trial"?"apply-rb-dl-trial-ok":"apply-rb-dl-member-ok");
+ dlMsg(j.msg||"Unlocked. Your download is starting.","ok");setTimeout(function(){closeModals();doPrint()},700)}
+function unlockedBad(j,via){if(via==="code")gcv("apply-rb-dl-code-bad");
+ if(j&&j.limit){gcv("apply-rb-dl-trial-limit");SESS=j;paintAcct();dlShow("acct");dlMsg(j.msg,"bad");return}
+ dlMsg(j&&j.msg||"That did not work. Check and try again.","bad")}
+async function sessUse(){dlMsg("Checking…");var j=null;try{j=await sessPost(true)}catch(e){dlMsg("Could not reach the check. Try again in a minute.","bad");return}
+ if(j&&j.ok)unlockedOk(j,j.plan==="trial"?"trial":"member");else if(j&&j.session===false){dlShow("pw");dlMsg("Your gyaanstack.com sign-in has ended. Sign in here to download.","bad")}else unlockedBad(j,"session")}
+async function unlock(body){dlMsg("Checking…");
  try{var r=await fetch(UNLOCK_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});var j=await r.json();
-  if(j.ok){store(UNL,JSON.stringify({exp:Date.now()+(j.days||1)*86400000,via:body.code?"code":"member"}));$("dlMsg").className="msg ok";$("dlMsg").textContent=j.msg||"Unlocked. Your download is starting.";setTimeout(function(){closeModals();doPrint()},700)}
-  else{$("dlMsg").className="msg bad";$("dlMsg").textContent=j.msg||"That did not work. Check and try again."}}
- catch(e){$("dlMsg").className="msg bad";$("dlMsg").textContent="Could not reach the check. Try again in a minute."}}
+  if(j.ok)unlockedOk(j,body.code?"code":j.plan==="trial"?"trial":"member");else unlockedBad(j,body.code?"code":"password")}
+ catch(e){dlMsg("Could not reach the check. Try again in a minute.","bad")}}
 $("codeGo").onclick=function(){var c=$("code").value.trim();if(c)unlock({code:c})};
+$("code").addEventListener("keydown",function(e){if(e.key==="Enter")$("codeGo").click()});
 $("memGo").onclick=function(){var u=$("mu").value.trim(),p=$("mp").value;if(u&&p)unlock({u:u,p:p})};
+$("mp").addEventListener("keydown",function(e){if(e.key==="Enter")$("memGo").click()});
+$("dlTrial").addEventListener("click",function(){TRIALTAB=1;gcv("apply-rb-dl-trial")});
+$("dlBackGo").onclick=function(){gcv("apply-rb-dl-return-check");dlMsg("Checking…");sessCheck(true)};
+$("mDl").addEventListener("click",function(e){var g=e.target.closest("[data-dlgo]");if(g){e.preventDefault();dlShow(g.dataset.dlgo);if(g.dataset.dlgo==="pw")setTimeout(function(){$("mu").focus()},30)}});
+/* back from the trial tab: a quiet check first; if not signed in yet, show the return state */
+document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible"||!TRIALTAB||!$("mDl").classList.contains("on")||DLS!=="out")return;TRIALTAB=0;
+ sessCheck(false).then(function(ok){if(!ok&&DLS==="out")dlShow("back")})});
+/* any [data-ev] link or button counts its GoatCounter event (download modal + thank-you step) */
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ev]");if(t&&t.closest(".modal"))gcv(t.dataset.ev)});
+/* thank-you step after the print dialog closes, at most once a day per browser */
+var PRINTING=0;
+window.addEventListener("afterprint",function(){if(!PRINTING)return;PRINTING=0;setTimeout(thanks,250)});
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function thanks(){var seen=null;try{seen=localStorage.getItem("gsa_rb_ty")}catch(e){}if(seen===today())return;try{localStorage.setItem("gsa_rb_ty",today())}catch(e){}
+ var u=null;try{u=JSON.parse(store(UNL)||"null")}catch(e){}var L=LAST||{via:u&&u.via||"code"},v=L.via,h;
+ var sATS='<li><span>Check it against the job<small>Paste the job post and see the match score</small></span><button class="btn line sm" type="button" id="tyAts" data-ev="apply-rb-ty-ats">Run ATS check</button></li>';
+ var sIv='<li><span>Practise for this job<small>Interview questions for the skills in your resume</small></span><a class="btn line sm" href="https://gyaanstack.com/_auth/interview.php" target="_blank" rel="noopener" data-ev="apply-rb-ty-interview">Practise now</a></li>';
+ if(v==="trial"){h=(L.left!=null?'<div class="dlinfo">Resume downloads left in your trial: '+L.left+" of "+(L.max||3)+"."+(L.ends?" Your trial ends on "+esc(L.ends)+".":"")+"</div>":"")+'<ol class="tysteps">'+sIv+sATS+'</ol><p class="tyl">Keep free downloads after the trial with membership, &#8377;999 / $25 a year. <a href="https://gyaanstack.com/upgrade" target="_blank" rel="noopener" data-ev="apply-rb-ty-upgrade">Become a member</a></p>'}
+ else if(v==="member"){h='<ol class="tysteps">'+sIv+sATS+'</ol><p class="tyl">Good luck with the application.</p>'}
+ else{h='<ol class="tysteps">'+sATS+'<li><span>Track the application<small>The free desktop app keeps every application in one board</small></span><a class="btn line sm" href="https://github.com/raghu298/gyaanstack-apply/releases/latest" target="_blank" rel="noopener" data-ev="apply-rb-ty-app">Get the app</a></li></ol>'+
+  '<div class="tymem"><b>Getting ready for the interview?</b><span>GyaanStack members get interview practice, the GenAI learning library and resume downloads included. Try it free for 7 days, then &#8377;999 / $25 a year.</span>'+
+  '<div class="dlbtns" style="margin-top:12px"><a class="btn teal sm" href="https://gyaanstack.com/_auth/trial.php?src=apply-ty" target="_blank" rel="noopener" data-ev="apply-rb-ty-trial">Start 7-day free trial</a><button class="btn line sm" type="button" data-close data-ev="apply-rb-ty-close">Not now</button></div></div>'}
+ $("tyBody").innerHTML=h;$("tyBody").querySelectorAll("[data-close]").forEach(function(b){b.onclick=closeModals});var a=$("tyAts");if(a)a.onclick=function(){closeModals();fullReport()};
+ closeModals();$("mTy").classList.add("on");gcv("apply-rb-ty-shown")}
 $("phGo").onclick=function(){closeModals();setTimeout(realPrint,150)};
 /* ---------- modals ---------- */
 function closeModals(){document.querySelectorAll(".modal").forEach(function(m){m.classList.remove("on")})}
@@ -974,9 +1093,10 @@ var QC=(location.search.match(/[?&]code=([A-Za-z0-9-]{4,30})/)||[])[1];
 loadDB();
 var BACK=0;(function(){var H=null;try{H=JSON.parse(sessionStorage.getItem("gsa_ats_hint")||"null")}catch(e){}if(!H||!H.rid||!H.t||Date.now()-H.t>6*3600e3)return;var r=DB.list.find(function(x){return x.id===H.rid});if(!r)return;
  if(H.jd&&H.jd.trim())r.jd=H.jd;store("gsa_rb_v1",JSON.stringify(DB.list));store("gsa_rb_cur",r.id);if(H.score!=null&&r.jd.trim())setB(r.id,H.score,"checker");try{sessionStorage.removeItem("gsa_ats_hint")}catch(e){}$("atsHint").hidden=true;BACK=1;if(location.hash!=="#build")history.replaceState(null,"",location.pathname+"#build")})();
-if(QC){var rq=DB.list.find(function(x){return x.id===store("gsa_rb_cur")})||DB.list[0];if(rq){openBuilder(rq);$("code").value=QC.toUpperCase();$("dlReady").innerHTML=readiness();$("mDl").classList.add("on");toast("Code filled in. Tap Unlock to download.")}else{$("code").value=QC.toUpperCase();toast("Code saved. Build or open your resume, then tap Download PDF.");try{sessionStorage.setItem("gsa_rb_qc",QC)}catch(e){}}history.replaceState(null,"",location.pathname+location.hash)}
+if(QC){var rq=DB.list.find(function(x){return x.id===store("gsa_rb_cur")})||DB.list[0];if(rq){openBuilder(rq);$("code").value=QC.toUpperCase();$("dlReady").innerHTML=readiness();dlShow("out");$("mDl").classList.add("on");gcv("apply-rb-dl-open");toast("Code filled in. Tap Unlock to download.")}else{$("code").value=QC.toUpperCase();toast("Code saved. Build or open your resume, then tap Download PDF.");try{sessionStorage.setItem("gsa_rb_qc",QC)}catch(e){}}history.replaceState(null,"",location.pathname+location.hash)}
 else if(location.hash==="#build"){var cid=store("gsa_rb_cur"),r0=DB.list.find(function(x){return x.id===cid})||DB.list[0];if(r0){openBuilder(r0);if(BACK)toast("Back from the full report. Edit and watch the score change.")}}
 })();
 </script>
-<a class="gs-wa" href="https://wa.me/918105103187?text=Hi%20GyaanStack%20Support%2C%20I%20have%20a%20question%20about%20GyaanStack%20Apply." target="_blank" rel="noopener" aria-label="Chat with GyaanStack Support on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4A10.3 10.3 0 0 1 5.6 15.6C5.6 9.9 10.3 5.3 16 5.3s10.4 4.6 10.4 10.3S21.7 26 16 26zm5.7-7.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.1.9 2.9 1 4 .8.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg><span>Chat with us</span></a><style>.gs-wa{position:fixed;right:18px;bottom:18px;z-index:9990;display:flex;align-items:center;gap:8px;background:#0E7A3E;color:#fff!important;text-decoration:none!important;font:600 15px/1 Inter,system-ui,sans-serif;padding:11px 16px 11px 12px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}.gs-wa:hover{background:#1fbd5b}@media(max-width:700px){.gs-wa{bottom:84px;right:14px;padding:12px}.gs-wa span{display:none}}@media print{.gs-wa{display:none}}</style></body>
+<a class="gs-wa" href="https://wa.me/918105103187?text=Hi%20GyaanStack%20Support%2C%20I%20have%20a%20question%20about%20GyaanStack%20Apply." target="_blank" rel="noopener" aria-label="Chat with GyaanStack Support on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4A10.3 10.3 0 0 1 5.6 15.6C5.6 9.9 10.3 5.3 16 5.3s10.4 4.6 10.4 10.3S21.7 26 16 26zm5.7-7.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.1.9 2.9 1 4 .8.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg><span>Chat with us</span></a><style>.gs-wa{position:fixed;right:18px;bottom:18px;z-index:9990;display:flex;align-items:center;gap:8px;background:#0E7A3E;color:#fff!important;text-decoration:none!important;font:600 15px/1 Inter,system-ui,sans-serif;padding:11px 16px 11px 12px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}.gs-wa:hover{background:#1fbd5b}@media(max-width:700px){.gs-wa{bottom:84px;right:14px;padding:12px}.gs-wa span{display:none}}@media print{.gs-wa{display:none}}</style><script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://gyaanstack.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
 </html>

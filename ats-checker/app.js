@@ -8,6 +8,8 @@
 
   function gc(ev) { try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: ev, title: ev, event: true }); } catch (e) {} }
   var A = window.GSATSCORE, DICT = A.DICT, S = A.S;
+  // subject key -> GyaanStack interview set id (interview.php?set=); subjects without a close set open the full bank
+  var IVSET = { gen: "llm", llm: "llm", rag: "rag", ag: "agents", ev: "evals", ml: "ml", dl: "llm", nlp: "nlp", ops: "infer", inf: "infer", py: "py", sd: "sysd", hld: "applied", sec: "safety", math: "ml", srch: "rag", gcp: "agents" };
   function check(t, j) { return A.check(t, j, PDF); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
@@ -69,13 +71,29 @@
     $("missN").textContent = res.hasJD ? "(" + res.missing.length + ")" : ""; $("foundN").textContent = res.hasJD ? "(" + res.matched.length + ")" : "";
     $("warn").innerHTML = res.warn.map(function (w) { return /^OK:/.test(w) ? '<li class="ok">' + esc(w.slice(3)) + '</li>' : '<li>' + esc(w) + '</li>'; }).join("");
     $("fixes").innerHTML = res.fixes.map(function (f) { return "<li>" + f + "</li>"; }).join("");
-    // learning map
-    var bySub = {};
+    // next step: missing keywords -> GyaanStack subjects (gap), or interview practice for found ones (ready, score 80+)
+    var bySub = {}, IV = "https://gyaanstack.com/_auth/interview.php", LIB = "https://gyaanstack.com/";
     res.missing.forEach(function (k) { var sk = k.dict != null ? DICT[k.dict][2] : null; if (!sk || !S[sk]) return; (bySub[sk] = bySub[sk] || []).push(k.label); });
-    var keys = Object.keys(bySub);
-    $("learnList").innerHTML = keys.length ? keys.map(function (sk) { var sub = S[sk]; return '<div class="lr"><a href="https://gyaanstack.com/' + sub[0] + '/" data-learn>' + esc(sub[1]) + '</a>' + '<span>for ' + esc(bySub[sk].join(", ")) + '</span></div>'; }).join("")
-      : '<p class="hint" style="margin:0">' + (res.hasJD ? "No GenAI or ML skill gaps found in this job post. Keep sharpening with the library and interview practice." : "Paste a job description to see which skills to learn.") + '</p>';
-    document.querySelectorAll("#learn a, #ctaLearnTop").forEach(function (a) { a.onclick = function () { gc("ats-learn"); }; });
+    var keys = Object.keys(bySub).sort(function (a, b) { return bySub[b].length - bySub[a].length; }).slice(0, 4);
+    function ivUrl(sk) { var set = IVSET[sk]; return IV + (set ? "?set=" + set : ""); }
+    function ext(h, ev, cls, txt) { return '<a class="btn btn-line btn-sm" href="' + h + '" target="_blank" rel="noopener" data-ev="' + ev + '">' + txt + '</a>'; }
+    var gap = res.hasJD && s < 80 && keys.length > 0;
+    $("nextGap").hidden = !gap; $("nextReady").hidden = gap;
+    if (gap) {
+      $("learnList").innerHTML = keys.map(function (sk) { var sub = S[sk];
+        return '<div class="lr"><span class="kw">' + esc(bySub[sk].slice(0, 3).join(", ")) + '</span><span class="sub"><b>' + esc(sub[1]) + '</b><span>Topics in learning order, topic checks, interview practice</span></span><span class="go">' +
+          ext(LIB + sub[0] + "/", "ats-next-subject", "", "Open subject") + ext(ivUrl(sk), "ats-next-practice", "", "Practice questions") + '</span></div>'; }).join("");
+      gc("ats-next-shown-gap");
+    } else {
+      var top = [], seen = {};
+      res.matched.forEach(function (k) { var sk = k.dict != null ? DICT[k.dict][2] : null; if (!sk || !S[sk] || seen[sk] || top.length >= 3) return; seen[sk] = 1; top.push([k.label, sk]); });
+      $("readyLead").textContent = top.length ? "The job asks for " + top.map(function (t) { return t[0]; }).join(", ").replace(/, ([^,]*)$/, " and $1") + ". These are the questions interviewers ask about them, with model answers and a timed mock round."
+        : "Practise the questions interviewers ask for GenAI and ML roles, with model answers and a timed mock round.";
+      $("readyList").innerHTML = top.map(function (t) { return '<div class="lr"><span class="kw">' + esc(t[0]) + '</span><span class="sub"><b>' + esc(S[t[1]][1]) + ' interview questions</b><span>Short model answers, spaced review</span></span><span class="go">' + ext(ivUrl(t[1]), "ats-ready-practice", "", "Practise") + '</span></div>'; }).join("");
+      gc("ats-next-shown-ready");
+    }
+    document.querySelectorAll("#learn [data-ev]").forEach(function (a) { a.onclick = function () { gc(a.dataset.ev); }; });
+    $("ctaLearnTop").onclick = function () { gc("ats-learn"); };
     // hand-off to the builder
     try { var fb = FROMB && $("resume").value === FROMB.resume ? FROMB.rid : null; sessionStorage.setItem("gsa_ats_hint", JSON.stringify({ missing: res.missing.slice(0, 20).map(function (k) { return k.label; }), jd: $("jd").value.slice(0, 20000), score: s, rid: fb, resume: fb ? "" : $("resume").value.slice(0, 40000), t: Date.now() })); $("ctaFix").href = fb ? "/resume-builder/#build" : "/resume-builder/"; } catch (e) {}
     $("out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });

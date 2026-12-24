@@ -66,3 +66,13 @@
 .plat li{grid-template-columns:minmax(120px,170px) 1fr 44px 118px;margin-top:4px}
 .pf{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;text-align:center}.pf.y{background:var(--accent-t);color:var(--accent)}.pf.n{background:var(--warn-t);color:var(--warn)}
 @media (max-width:600px){.plat li{grid-template-columns:1fr 40px auto}.plat .bar{grid-column:1/-1;grid-row:2}}
+
+/* next-step card (24 Dec 2026) */
+.next{border:1.5px solid var(--accent);background:linear-gradient(180deg,var(--accent-t),var(--card) 45%)}
+.next .lr{display:grid;grid-template-columns:170px 1fr auto;gap:14px;align-items:center;border-top:1px solid var(--line);border-bottom:0;padding:13px 0}
+.next .lr:first-child{border-top:0}
+.next .lr .kw{font-weight:700;color:var(--white);font-size:14.5px}
+.next .lr .sub b{display:block;font-size:15px;color:var(--white)}.next .lr .sub span{font-size:13.5px;color:var(--muted)}
+.next .lr .go{display:flex;gap:8px;flex-wrap:wrap}
+.next .lock{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);margin:8px 0 0}
+@media(max-width:760px){.next .lr{grid-template-columns:1fr;gap:6px}}

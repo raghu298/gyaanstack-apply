@@ -9,9 +9,9 @@
     gen: ["generative-ai", "Generative AI & Prompting", 1], llm: ["llm-foundations", "LLM Foundations & Training"],
     rag: ["rag", "RAG & Retrieval"], ag: ["agents", "Agents & Agentic AI"], ev: ["evals-llmops", "Evals & LLMOps"],
     ml: ["machine-learning", "Machine Learning & Data Science"], dl: ["deep-learning", "Deep Learning", 1], nlp: ["nlp", "NLP"],
-    cv: ["cv", "Computer Vision"], ops: ["mlops", "MLOps & Deployment"], inf: ["inference-engineering", "LLM Inference Engineering"],
+    cv: ["cv", "Computer Vision & 3D Vision"], ops: ["mlops", "MLOps & Deployment"], inf: ["inference-engineering", "LLM Inference Engineering: vLLM & SGLang"],
     py: ["python-engineering", "Python & Engineering"], sd: ["genai-system-design", "GenAI System Design"], hld: ["system-design", "System Design & HLD"],
-    sec: ["security", "AI & Application Security"], rl: ["reinforcement-learning", "Reinforcement Learning"], math: ["math-for-ml", "Mathematics for ML"],
+    sec: ["security", "AI & Application Security"], rl: ["reinforcement-learning", "Reinforcement Learning"], math: ["math-for-ml", "Mathematics for Machine Learning"],
     srch: ["search-relevance", "Search & Relevance Engineering"], gcp: ["gcp-agentic", "Google Cloud Agentic AI"]
   };
   var DICT = [
